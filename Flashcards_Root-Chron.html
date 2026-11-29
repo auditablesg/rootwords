@@ -318,7 +318,7 @@
         </div>
 
         <div class="progress">
-            <span id="progressText">Card 1 of 12</span>
+            <span id="progressText">Card 1 of 10</span>
         </div>
 
         <div class="card-container" onclick="flipCard()">
@@ -330,7 +330,7 @@
 
         <div class="navigation">
             <button class="btn-primary nav-button" onclick="prevCard()">← Previous</button>
-            <span style="color: #e74c3c; font-weight: 600; min-width: 50px; text-align: center;" id="cardNumber">1/12</span>
+            <span style="color: #e74c3c; font-weight: 600; min-width: 50px; text-align: center;" id="cardNumber">1/10</span>
             <button class="btn-primary nav-button" onclick="nextCard()">Next →</button>
         </div>
 
@@ -345,88 +345,74 @@
     <script>
         const flashcards = [
             {
-                word: "chronology",
-                definition: "The sequence of events in time; the arrangement of events in order of occurrence",
-                root: "CHRON (time) + -logy (study of)",
-                chinese: "年代学；时间顺序",
-                example: "The chronology of World War II helps us understand the major events."
+                word: "chronic",
+                definition: "A health problem or condition that lasts a long time",
+                root: "chron (time) + -ic (relating to)",
+                chinese: "慢性的 (mànxìng de)",
+                example: "Asthma is a chronic condition that requires long-term management and care."
+            },
+            {
+                word: "chronically",
+                definition: "In a way that is long-lasting or keeps happening over time",
+                root: "chron (time) + -ically (in a manner)",
+                chinese: "慢性地 (mànxìng de)",
+                example: "Some people are chronically late to appointments because they never manage their time well."
             },
             {
                 word: "chronicle",
-                definition: "A factual record of events arranged in time order; to record events in order",
-                root: "CHRON (time) + -icle (small record)",
-                chinese: "编年史；记录",
-                example: "The historian's chronicle documented the entire reign of the king."
+                definition: "A written record of important events in order",
+                root: "chron (time) + -icle (small record)",
+                chinese: "编年史 (biānnián shǐ)",
+                example: "The historian created a chronicle of the Ancient Egyptian dynasties covering 3000 years."
+            },
+            {
+                word: "chronology",
+                definition: "The order in which events happened; a record of events arranged by time",
+                root: "chron (time) + -ology (study of)",
+                chinese: "年代顺序 (niándài shùnxù)",
+                example: "The chronology of historical events helps us understand the order in which they occurred."
             },
             {
                 word: "chronological",
-                definition: "Arranged in or relating to the order of time; in sequence of occurrence",
-                root: "CHRON (time) + -logical (relating to order)",
-                chinese: "按时间顺序的；年代学的",
-                example: "Please list these events in chronological order."
+                definition: "Arranged in order from first to last (in time)",
+                root: "chron (time) + -logical (relating to)",
+                chinese: "按时间顺序的 (àn shíjiān shùnxù de)",
+                example: "When we study history in chronological order, we follow events from earliest to latest."
             },
             {
-                word: "synchronize",
-                definition: "To cause to occur or operate at the same time; to make simultaneous",
-                root: "syn- (together) + CHRON (time) + -ize (to make)",
-                chinese: "使...同步；同时进行",
-                example: "We need to synchronize our watches before the mission begins."
+                word: "synchronise",
+                definition: "To make two or more things happen at the same time",
+                root: "syn- (together) + chron (time) + -ise (to make)",
+                chinese: "同步 (tóngbù)",
+                example: "During the dance performance, the dancers synchronised their movements with the music."
             },
             {
-                word: "synchronous",
-                definition: "Occurring at the same time; simultaneous; synchronized",
-                root: "syn- (together) + CHRON (time) + -ous (characterized by)",
-                chinese: "同步的；同时发生的",
-                example: "The synchronous movements of the dancers created a beautiful performance."
-            },
-            {
-                word: "anachronism",
-                definition: "Something that belongs to a different time; an error in chronology",
-                root: "ana- (back/against) + CHRON (time) + -ism (condition)",
-                chinese: "时代错误；不合时代的事物",
-                example: "Using a cell phone in a medieval-set movie is an anachronism."
-            },
-            {
-                word: "chronometer",
-                definition: "A highly accurate timepiece for measuring time precisely",
-                root: "CHRON (time) + -meter (measure)",
-                chinese: "精密计时器；航海钟",
-                example: "The ship's captain relied on a chronometer for navigation."
-            },
-            {
-                word: "diachronic",
-                definition: "Relating to language or history over a long period of time; historical",
-                root: "dia- (across/through) + CHRON (time) + -ic (relating to)",
-                chinese: "历时的；跨越时间的",
-                example: "A diachronic study of the English language shows how it evolved."
-            },
-            {
-                word: "isochronous",
-                definition: "Occurring at regular intervals; having equal duration",
-                root: "iso- (equal) + CHRON (time) + -ous (characterized by)",
-                chinese: "等时的；周期相同的",
-                example: "The isochronous pendulum swings complete cycles in equal time."
+                word: "synchronisation",
+                definition: "The act of making things happen at the same time",
+                root: "syn- (together) + chron (time) + -isation (the act of)",
+                chinese: "同步化 (tóngbùhuà)",
+                example: "The synchronisation of the swimmers' movements made the routine look perfect and coordinated."
             },
             {
                 word: "asynchronous",
-                definition: "Not occurring at the same time; not synchronized",
-                root: "a- (not) + syn- (together) + CHRON (time) + -ous",
-                chinese: "异步的；不同步的",
-                example: "Email is an asynchronous form of communication unlike phone calls."
+                definition: "Not happening at the same time; at different times",
+                root: "a- (not) + syn- (together) + chron (time) + -ous (full of)",
+                chinese: "异步的 (yìbù de)",
+                example: "Asynchronous communication allows people to respond at different times without being online simultaneously."
             },
             {
-                word: "synchronicity",
-                definition: "The coincidence of events occurring at the same time; meaningful coincidence",
-                root: "syn- (together) + CHRON (time) + -icity (quality of)",
-                chinese: "同时性；巧合",
-                example: "It was an amazing synchronicity that we both thought of the same idea."
+                word: "anachronism",
+                definition: "Something from the wrong time period; out of place in time",
+                root: "ana- (against/backwards) + chron (time)",
+                chinese: "时代错误 (shídài cuòwù)",
+                example: "Using a smartphone in a movie set in 1920 would be an anachronism because they didn't exist then."
             },
             {
-                word: "anachronistic",
-                definition: "Belonging to a different historical period; inappropriate for the time",
-                root: "ana- (back/against) + CHRON (time) + -istic (characterized by)",
-                chinese: "时代错误的；不合时代的",
-                example: "The novel's anachronistic dialogue makes it less believable."
+                word: "chronometer",
+                definition: "A very accurate clock or watch used to measure time",
+                root: "chron (time) + -meter (measure)",
+                chinese: "航海钟 (hánghǎi zhōng)",
+                example: "An accurate chronometer on a ship helped sailors navigate and determine their longitude at sea."
             }
         ];
 

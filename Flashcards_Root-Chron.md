@@ -1,127 +1,107 @@
 # Lesson 4B: Root 'chron' (Time) - Flashcards
 
-## Card 1: CHRONOLOGY
-**Front:** Chronology (noun)
+## Card 1: CHRONIC
+**Front:** Chronic (adjective)
 **Back:** 
-- **Meaning:** A record of events in the order they occurred; the science of arranging events by time
+- **Meaning:** A health problem or condition that lasts a long time
+- **Root:** chron (time) + -ic (relating to)
+- **Chinese:** 慢性的 (mànxìng de)
+- **Example:** Asthma is a chronic condition that requires long-term management and care.
+
+---
+
+## Card 2: CHRONICALLY
+**Front:** Chronically (adverb)
+**Back:**
+- **Meaning:** In a way that is long-lasting or keeps happening over time
+- **Root:** chron (time) + -ically (in a manner)
+- **Chinese:** 慢性地 (mànxìng de)
+- **Example:** Some people are chronically late to appointments because they never manage their time well.
+
+---
+
+## Card 3: CHRONICLE
+**Front:** Chronicle (noun/verb)
+**Back:**
+- **Meaning:** A written record of important events in order
+- **Root:** chron (time) + -icle (small record)
+- **Chinese:** 编年史 (biānnián shǐ)
+- **Example:** The historian created a chronicle of the Ancient Egyptian dynasties covering 3000 years.
+
+---
+
+## Card 4: CHRONOLOGY
+**Front:** Chronology (noun)
+**Back:**
+- **Meaning:** The order in which events happened; a record of events arranged by time
 - **Root:** chron (time) + -ology (study of)
 - **Chinese:** 年代顺序 (niándài shùnxù)
 - **Example:** The chronology of historical events helps us understand the order in which they occurred.
 
 ---
 
-## Card 2: CHRONICLE
-**Front:** Chronicle (noun/verb)
-**Back:**
-- **Meaning:** A historical record of important events; to record events in order
-- **Root:** chron (time) + -icle (small)
-- **Chinese:** 编年史 (biānnián shǐ)
-- **Example:** The historian created a chronicle of the Ancient Egyptian dynasties covering 3000 years.
-
----
-
-## Card 3: CHRONOLOGICAL
+## Card 5: CHRONOLOGICAL
 **Front:** Chronological (adjective)
 **Back:**
-- **Meaning:** Arranged in order of time, from earliest to latest
+- **Meaning:** Arranged in order from first to last (in time)
 - **Root:** chron (time) + -logical (relating to)
 - **Chinese:** 按时间顺序的 (àn shíjiān shùnxù de)
 - **Example:** When we study history in chronological order, we follow events from earliest to latest.
 
 ---
 
-## Card 4: SYNCHRONIZE
-**Front:** Synchronize (verb)
+## Card 6: SYNCHRONISE
+**Front:** Synchronise (verb)
 **Back:**
-- **Meaning:** To make things happen at exactly the same time; to coordinate timing
-- **Root:** syn- (together) + chron (time) + -ize (to make)
+- **Meaning:** To make two or more things happen at the same time
+- **Root:** syn- (together) + chron (time) + -ise (to make)
 - **Chinese:** 同步 (tóngbù)
-- **Example:** During the dance performance, the dancers synchronized their movements with the music.
+- **Example:** During the dance performance, the dancers synchronised their movements with the music.
 
 ---
 
-## Card 5: SYNCHRONOUS
-**Front:** Synchronous (adjective)
+## Card 7: SYNCHRONISATION
+**Front:** Synchronisation (noun)
 **Back:**
-- **Meaning:** Existing or happening at the same time; simultaneous
-- **Root:** syn- (together) + chron (time) + -ous (full of)
-- **Chinese:** 同时的 (tóngshí de)
-- **Example:** In a synchronous online meeting, all participants are connected and communicating at the same time.
+- **Meaning:** The act of making things happen at the same time
+- **Root:** syn- (together) + chron (time) + -isation (the act of)
+- **Chinese:** 同步化 (tóngbùhuà)
+- **Example:** The synchronisation of the swimmers' movements made the routine look perfect and coordinated.
 
 ---
 
-## Card 6: ANACHRONISM
-**Front:** Anachronism (noun)
-**Back:**
-- **Meaning:** Something out of its proper time; a historical inaccuracy
-- **Root:** ana- (against/backwards) + chron (time)
-- **Chinese:** 时代错误 (shídài cuòwù)
-- **Example:** Using a smartphone in a movie set in 1920 would be an anachronism because they didn't exist then.
-
----
-
-## Card 7: CHRONOMETER
-**Front:** Chronometer (noun)
-**Back:**
-- **Meaning:** A precise instrument for measuring time, especially used for navigation
-- **Root:** chron (time) + -meter (measure)
-- **Chinese:** 航海钟 (hánghǎi zhōng)
-- **Example:** An accurate chronometer on a ship helped sailors navigate and determine their longitude at sea.
-
----
-
-## Card 8: DIACHRONIC
-**Front:** Diachronic (adjective)
-**Back:**
-- **Meaning:** Looking at something over a period of time; studying historical change
-- **Root:** dia- (through) + chron (time) + -ic (relating to)
-- **Chinese:** 历时的 (lìshí de)
-- **Example:** A diachronic approach to studying language looks at how it changes over time and history.
-
----
-
-## Card 9: ISOCHRONOUS
-**Front:** Isochronous (adjective)
-**Back:**
-- **Meaning:** Occurring at regular, equal time intervals
-- **Root:** iso- (equal) + chron (time) + -ous (full of)
-- **Chinese:** 等时的 (děngshí de)
-- **Example:** Pendulums are isochronous because they swing at regular, equal time intervals.
-
----
-
-## Card 10: ASYNCHRONOUS
+## Card 8: ASYNCHRONOUS
 **Front:** Asynchronous (adjective)
 **Back:**
-- **Meaning:** Not occurring at the same time; not synchronized
+- **Meaning:** Not happening at the same time; at different times
 - **Root:** a- (not) + syn- (together) + chron (time) + -ous (full of)
 - **Chinese:** 异步的 (yìbù de)
 - **Example:** Asynchronous communication allows people to respond at different times without being online simultaneously.
 
 ---
 
-## Card 11: SYNCHRONICITY
-**Front:** Synchronicity (noun)
+## Card 9: ANACHRONISM
+**Front:** Anachronism (noun)
 **Back:**
-- **Meaning:** The coincidental occurrence of events at the same time; meaningful coincidence
-- **Root:** syn- (together) + chron (time) + -ity (quality)
-- **Chinese:** 同步性 (tóngbùxìng)
-- **Example:** Meeting my old friend by chance on the same day was an amazing example of synchronicity.
+- **Meaning:** Something from the wrong time period; out of place in time
+- **Root:** ana- (against/backwards) + chron (time)
+- **Chinese:** 时代错误 (shídài cuòwù)
+- **Example:** Using a smartphone in a movie set in 1920 would be an anachronism because they didn't exist then.
 
 ---
 
-## Card 12: ANACHRONISTIC
-**Front:** Anachronistic (adjective)
+## Card 10: CHRONOMETER
+**Front:** Chronometer (noun)
 **Back:**
-- **Meaning:** Out of place in terms of time; containing historical inaccuracies
-- **Root:** ana- (against/backwards) + chron (time) + -istic (having the nature of)
-- **Chinese:** 时代错误的 (shídài cuòwù de)
-- **Example:** The anachronistic use of modern slang in a Shakespeare play was jarring to the audience.
+- **Meaning:** A very accurate clock or watch used to measure time
+- **Root:** chron (time) + -meter (measure)
+- **Chinese:** 航海钟 (hánghǎi zhōng)
+- **Example:** An accurate chronometer on a ship helped sailors navigate and determine their longitude at sea.
 
 ---
 
 ## Root Summary
 - **Latin Root:** chron = time
-- **Key Prefixes:** syn-, ana-, iso-, dia-, a-
-- **Key Suffixes:** -ology, -ic, -ous, -ize, -meter
+- **Key Prefixes:** syn-, a-, ana-
+- **Key Suffixes:** -ic, -ically, -ology, -logical, -ise, -isation, -ous, -meter
 - **Memory Tip:** Think of "chronological" as arranging events by time - all chron words relate to time, timing, or temporal order.

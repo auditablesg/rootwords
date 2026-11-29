@@ -1,170 +1,87 @@
-# Root 'Chron' (Time) - Quiz
+# Lesson 4B: Root 'chron' (Time) - Quiz
 
 **Name:** ________________________  **Date:** ____________
 
 ---
 
-## SECTION A: Multiple Choice (10 points)
+## SECTION A: Fill in the Blank (10 points)
 
-**1.** What does the Latin root "chron" mean?
-- A) Write or describe
-- B) Trust or believe  
-- C) Time
-- D) Lead or guide
+**Word Bank:** chronic, chronically, chronicle, chronology, chronological, synchronise, synchronisation, asynchronous, anachronism, chronometer
 
-**2.** Which word means "a record of events in time order"?
-- A) Chronometer
-- B) Chronology
-- C) Synchronous
-- D) Anachronism
+**1.** A _________________ condition like asthma requires long-term medical care.
 
-**3.** What is a "chronicle"?
-- A) A precise clock
-- B) A historical record of events
-- C) Something out of proper time
-- D) Events happening simultaneously
+**2.** Some people are _________________ late to appointments because they never manage their time.
 
-**4.** What does "synchronize" mean?
-- A) To measure time
-- B) To occur at regular intervals
-- C) To make happen at the same time
-- D) To study history
+**3.** The historian created a _________________ of the Ancient Egyptian dynasties covering 3000 years.
 
-**5.** Which prefix means "together" or "same"?
-- A) ana-
-- B) iso-
-- C) syn-
-- D) dia-
+**4.** The _________________ of historical events helps us understand the order in which they occurred.
 
-**6.** An "anachronism" is:
-- A) A precise time measurement
-- B) Something out of its proper time
-- C) Events happening together
-- D) A historical record
+**5.** When we study history in _________________ order, we follow events from earliest to latest.
 
-**7.** A "chronometer" is:
-- A) A chart of events
-- B) A study of history
-- C) A precise instrument for measuring time
-- D) A historical book
+**6.** During the dance performance, the dancers _________________ their movements with the music.
 
-**8.** What does "diachronic" mean?
-- A) Happening at the same time
-- B) Occurring at regular intervals
-- C) Looking at something over a period of time
-- D) Out of proper time sequence
+**7.** The _________________ of the swimmers' movements made the routine look perfect and coordinated.
 
-**9.** "Isochronous" means:
-- A) Arranged in time order
-- B) Happening simultaneously
-- C) Occurring at regular, equal time intervals
-- D) Not synchronized
+**8.** _________________ communication allows people to respond at different times without being online simultaneously.
 
-**10.** What does "asynchronous" mean?
-- A) Not occurring at the same time
-- B) Measured precisely
-- C) Arranged in order
-- D) At regular intervals
+**9.** Using a smartphone in a movie set in 1920 would be an _________________ because they didn't exist then.
+
+**10.** An accurate _________________ on a ship helped sailors navigate and determine their longitude at sea.
 
 ---
 
-## SECTION B: Fill in the Blank (10 points)
+## SECTION B: Prefix & Suffix Transformations (5 points)
 
-**Word Bank:** chronology, chronicle, chronological, synchronize, synchronous, anachronism, chronometer, diachronic, isochronous, asynchronous
+**11.** Add prefix **syn-** (together) to **chron** to make: ___________________
 
-**11.** The _________________ of events helps us understand what happened when.
+**12.** Add prefix **a-** (not) and **syn-** to **chron** to make: ___________________
 
-**12.** The historian created a _________________ of the Ancient Egyptian dynasties.
+**13.** Add suffix **-ology** (study of) to **chron** to make: ___________________
 
-**13.** When we study history in _________________ order, we follow events from earliest to latest.
+**14.** Add suffix **-ical** (relating to) to **chronolog** to make: ___________________
 
-**14.** The dancers _________________ their movements with the music perfectly.
-
-**15.** In a _________________ online meeting, all participants are connected at the same time.
-
-**16.** Using a smartphone in a 1920s movie would be an _________________.
-
-**17.** An accurate _________________ helped sailors determine their location at sea.
-
-**18.** A _________________ approach to studying language examines how it changes over time.
-
-**19.** Pendulums are _________________ because they swing at equal time intervals.
-
-**20.** _________________ communication allows people to respond at different times.
+**15.** Add suffix **-meter** (measure) to **chron** to make: ___________________
 
 ---
 
-## SECTION C: Prefix & Suffix Work (5 points)
-
-**21.** (chron + -ology) A record of events in time order: ___________________
-
-**22.** (chron + -ological) Arranged in time order: ___________________
-
-**23.** (chron + -meter) An instrument that measures time: ___________________
-
-**24.** (syn- + chron + -ous) Happening at the same time: ___________________
-
-**25.** (ana- + chron) Something out of proper time: ___________________
-
----
-
-## SECTION D: Comprehension & Short Answer (5 points)
+## SECTION C: Dialogue with Comprehension Questions (8 points)
 
 **Read the passage, then answer the questions:**
 
-Two students were working on a history project about Ancient Rome. Alex looked at the timeline and said the chronology showed all the emperors in the order they ruled. Jordan noticed the events weren't in chronological order—some were mixed up! They decided to synchronize the events so they appeared in the correct sequence. Jordan also pointed out that mentioning a senator using a phone is an anachronism because phones didn't exist in Ancient Rome.
+Maya was writing a history essay and needed to arrange events in the correct order. She created a chronology of events from Ancient Rome to understand the chronological sequence. While reading, she noticed something odd—the author mentioned a senator using a cell phone. "That's an anachronism!" Maya said. "Cell phones weren't invented until 2000 years later!"
 
-**26.** What problem did the students find?
+Her friend Leo suggested they synchronise their research time so they could work on the project together. Maya agreed because asynchronous work meant they had to wait days for responses. They planned to synchronise their schedules and work at the same time. 
+
+The ancient Romans used a device called a chronometer to measure time accurately. Understanding the chronology of history helped both students see how technology evolved over centuries.
+
+**16.** What is a chronology?
 _________________________________________________________________
 
-**27.** What does "chronology" mean?
+**17.** Why is a senator using a cell phone in Ancient Rome an anachronism?
 _________________________________________________________________
 
-**28.** What is an anachronism in the passage?
+**18.** What does it mean to synchronise work schedules?
 _________________________________________________________________
 
-**29.** Why is mentioning a phone in Ancient Rome impossible?
-_________________________________________________________________
-
-**30.** What did the students decide to do?
-_________________________________________________________________
-
----
-
-## SECTION E: Application & Creative Thinking (5 points)
-
-**31.** Create a sentence using "synchronize" or "synchronized." Show you understand.
-
-_________________________________________________________________
-
-**32.** Explain how the prefixes "syn-" and "ana-" show opposite meanings using synchronous and anachronistic.
-
+**19.** Why did Maya prefer synchronised work instead of asynchronous work?
 _________________________________________________________________
 
 ---
 
 ## ANSWER KEY
 
-### SECTION A: Multiple Choice
-1. C  |  2. B  |  3. B  |  4. C  |  5. C  |  6. B  |  7. C  |  8. C  |  9. C  |  10. A
+### SECTION A: Fill in the Blank (10 points)
+1. chronic | 2. chronically | 3. chronicle | 4. chronology | 5. chronological | 6. synchronise | 7. synchronisation | 8. Asynchronous | 9. anachronism | 10. chronometer
 
-### SECTION B: Fill in the Blank
-11. chronology  |  12. chronicle  |  13. chronological  |  14. synchronized  |  15. synchronous  |  16. anachronism  |  17. chronometer  |  18. diachronic  |  19. isochronous  |  20. Asynchronous
+### SECTION B: Prefix & Suffix Transformations (5 points)
+11. synchronise | 12. asynchronous | 13. chronology | 14. chronological | 15. chronometer
 
-### SECTION C: Prefix & Suffix Work
-21. chronology  |  22. chronological  |  23. chronometer  |  24. synchronous  |  25. anachronism
-
-### SECTION D: Comprehension
-26. The events in the timeline weren't in chronological order; they were mixed up.
-27. A record of events in the order they occurred.
-28. Mentioning a senator using a phone, since phones didn't exist in Ancient Rome.
-29. Because telephones were not invented until much later in history.
-30. They decided to synchronize the events so they appeared in the correct time sequence.
-
-### SECTION E: Application
-31. (Accept any sentence that correctly demonstrates understanding)
-32. Synchronous uses syn- (together/same) + chron, meaning happening at the same time. Anachronistic uses ana- (against/backwards) + chron, meaning against or out of proper time—opposite meanings.
+### SECTION C: Dialogue Comprehension (8 points)
+16. A chronology is a record of events arranged in the order they happened.
+17. Because cell phones were not invented until 2000 years after Ancient Rome, so it's out of proper time sequence.
+18. To synchronise work schedules means to work at the same time and coordinate when you meet.
+19. Because asynchronous work meant waiting days for responses, while synchronised work allowed them to communicate and work together immediately.
 
 ---
 
-**Total Points: 60**
+**Total Points: 27**

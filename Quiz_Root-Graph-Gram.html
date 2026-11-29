@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Root 'Graph/Gram' (Write/Record) - Complete Quiz</title>
+    <title>Lesson 4C: Root 'graph/gram' - Quiz</title>
     <style>
         * {
             margin: 0;
@@ -116,39 +116,6 @@
             font-size: 16px;
         }
 
-        .options {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .option {
-            display: flex;
-            align-items: center;
-            padding: 10px;
-            background: white;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .option:hover {
-            background: #f0f0f0;
-            border-color: #27ae60;
-        }
-
-        .option input[type="radio"] {
-            margin-right: 10px;
-            cursor: pointer;
-        }
-
-        .option label {
-            margin: 0;
-            cursor: pointer;
-            flex: 1;
-        }
-
         .text-input {
             width: 100%;
             padding: 12px;
@@ -252,10 +219,6 @@
             margin-bottom: 30px;
         }
 
-        .feedback p {
-            margin-bottom: 10px;
-        }
-
         .answer-key {
             background: white;
             padding: 20px;
@@ -357,281 +320,162 @@
 </head>
 <body>
     <div class="container">
-        <h1>📝Root 'graph/gram' (Write/Record) - Complete Quiz</h1>
+        <h1>Lesson 4C: Root 'graph/gram' (Write/Record) - Quiz</h1>
         <p class="subtitle">Greek/Latin: write, record, draw</p>
 
         <form id="quizForm">
             <div class="header-info">
                 <label>
-                    <span>📛 Name:</span>
+                    <span>Name:</span>
                     <input type="text" id="studentName" placeholder="Enter your name">
                 </label>
                 <label>
-                    <span>📅 Date:</span>
+                    <span>Date:</span>
                     <input type="date" id="studentDate">
                 </label>
             </div>
 
-            <!-- SECTION A: Multiple Choice -->
+            <!-- SECTION A: Fill in the Blank -->
             <div class="section">
-                <div class="section-title">SECTION A: Multiple Choice (10 points)</div>
+                <div class="word-bank">
+                    <strong>Word Bank:</strong>
+                    <p>graph, graphic, graphics, paragraph, autograph, photograph, geography, diagram, programme, telegram</p>
+                </div>
+
+                <div class="section-title">SECTION A: Fill in the Blank (10 points)</div>
 
                 <div class="question">
-                    <div class="question-text">1. What do the roots "graph" and "gram" mean?</div>
-                    <div class="options">
-                        <div class="option"><input type="radio" name="q1" value="a"><label>Sound or hear</label></div>
-                        <div class="option"><input type="radio" name="q1" value="b"><label>Write, record, or draw</label></div>
-                        <div class="option"><input type="radio" name="q1" value="c"><label>Move or carry</label></div>
-                        <div class="option"><input type="radio" name="q1" value="d"><label>See or look</label></div>
-                    </div>
+                    <div class="question-text">1. The science class created a _________________ showing temperature changes over the month.</div>
+                    <input type="text" class="text-input" name="q1">
                 </div>
 
                 <div class="question">
-                    <div class="question-text">2. A "biography" is:</div>
-                    <div class="options">
-                        <div class="option"><input type="radio" name="q2" value="a"><label>A picture of someone's life</label></div>
-                        <div class="option"><input type="radio" name="q2" value="b"><label>A written account of someone's life</label></div>
-                        <div class="option"><input type="radio" name="q2" value="c"><label>A collection of photographs</label></div>
-                        <div class="option"><input type="radio" name="q2" value="d"><label>A graph showing life statistics</label></div>
-                    </div>
+                    <div class="question-text">2. The _________________ description of the adventure was so vivid that readers could imagine it clearly.</div>
+                    <input type="text" class="text-input" name="q2">
                 </div>
 
                 <div class="question">
-                    <div class="question-text">3. A "graph" is used to:</div>
-                    <div class="options">
-                        <div class="option"><input type="radio" name="q3" value="a"><label>Write a story</label></div>
-                        <div class="option"><input type="radio" name="q3" value="b"><label>Draw or visualize data and information</label></div>
-                        <div class="option"><input type="radio" name="q3" value="c"><label>Record sound</label></div>
-                        <div class="option"><input type="radio" name="q3" value="d"><label>Predict the future</label></div>
-                    </div>
+                    <div class="question-text">3. The video game had amazing _________________ that made the fantasy world look realistic.</div>
+                    <input type="text" class="text-input" name="q3">
                 </div>
 
                 <div class="question">
-                    <div class="question-text">4. "Geography" is the study of:</div>
-                    <div class="options">
-                        <div class="option"><input type="radio" name="q4" value="a"><label>The writing systems of ancient people</label></div>
-                        <div class="option"><input type="radio" name="q4" value="b"><label>The description or writing of Earth and its people</label></div>
-                        <div class="option"><input type="radio" name="q4" value="c"><label>Scientific graphs and charts</label></div>
-                        <div class="option"><input type="radio" name="q4" value="d"><label>The history of languages</label></div>
-                    </div>
+                    <div class="question-text">4. Each _________________ in an essay contains a main idea and supporting details.</div>
+                    <input type="text" class="text-input" name="q4">
                 </div>
 
                 <div class="question">
-                    <div class="question-text">5. An "autograph" is:</div>
-                    <div class="options">
-                        <div class="option"><input type="radio" name="q5" value="a"><label>A type of car brand</label></div>
-                        <div class="option"><input type="radio" name="q5" value="b"><label>A self-portrait painting</label></div>
-                        <div class="option"><input type="radio" name="q5" value="c"><label>A person's own signature or handwriting</label></div>
-                        <div class="option"><input type="radio" name="q5" value="d"><label>An automatic machine</label></div>
-                    </div>
+                    <div class="question-text">5. The famous actor signed her _________________ on the fan's poster at the event.</div>
+                    <input type="text" class="text-input" name="q5">
                 </div>
 
                 <div class="question">
-                    <div class="question-text">6. What is "telegraphy"?</div>
-                    <div class="options">
-                        <div class="option"><input type="radio" name="q6" value="a"><label>Watching television</label></div>
-                        <div class="option"><input type="radio" name="q6" value="b"><label>The system of sending messages over long distances using signals</label></div>
-                        <div class="option"><input type="radio" name="q6" value="c"><label>Taking photographs from far away</label></div>
-                        <div class="option"><input type="radio" name="q6" value="d"><label>Writing letters to distant places</label></div>
-                    </div>
+                    <div class="question-text">6. She took a beautiful _________________ of the sunset over the mountains.</div>
+                    <input type="text" class="text-input" name="q6">
                 </div>
 
                 <div class="question">
-                    <div class="question-text">7. What is a "paragraph"?</div>
-                    <div class="options">
-                        <div class="option"><input type="radio" name="q7" value="a"><label>A type of graph or chart</label></div>
-                        <div class="option"><input type="radio" name="q7" value="b"><label>A section of writing dealing with a single topic</label></div>
-                        <div class="option"><input type="radio" name="q7" value="c"><label>A side note or comment</label></div>
-                        <div class="option"><input type="radio" name="q7" value="d"><label>A written agreement</label></div>
-                    </div>
+                    <div class="question-text">7. In _________________ class, we learned about mountains, rivers, and how people live in different regions.</div>
+                    <input type="text" class="text-input" name="q7">
                 </div>
 
                 <div class="question">
-                    <div class="question-text">8. A "monogram" is:</div>
-                    <div class="options">
-                        <div class="option"><input type="radio" name="q8" value="a"><label>A single musical note</label></div>
-                        <div class="option"><input type="radio" name="q8" value="b"><label>Two or more letters combined into one design or symbol</label></div>
-                        <div class="option"><input type="radio" name="q8" value="c"><label>A very long written work</label></div>
-                        <div class="option"><input type="radio" name="q8" value="d"><label>A picture of one object</label></div>
-                    </div>
+                    <div class="question-text">8. The teacher drew a _________________ on the board to explain how the water cycle works.</div>
+                    <input type="text" class="text-input" name="q8">
                 </div>
 
                 <div class="question">
-                    <div class="question-text">9. What prefix is used in "autograph"?</div>
-                    <div class="options">
-                        <div class="option"><input type="radio" name="q9" value="a"><label>auto- (self)</label></div>
-                        <div class="option"><input type="radio" name="q9" value="b"><label>ante- (before)</label></div>
-                        <div class="option"><input type="radio" name="q9" value="c"><label>anti- (against)</label></div>
-                        <div class="option"><input type="radio" name="q9" value="d"><label>auto- (car)</label></div>
-                    </div>
+                    <div class="question-text">9. The television _________________ featured interesting stories about nature and animals.</div>
+                    <input type="text" class="text-input" name="q9">
                 </div>
 
                 <div class="question">
-                    <div class="question-text">10. A "seismograph" records:</div>
-                    <div class="options">
-                        <div class="option"><input type="radio" name="q10" value="a"><label>Sound waves and music</label></div>
-                        <div class="option"><input type="radio" name="q10" value="b"><label>Earthquake vibrations and movements in the Earth</label></div>
-                        <div class="option"><input type="radio" name="q10" value="c"><label>Heart rate and pulse</label></div>
-                        <div class="option"><input type="radio" name="q10" value="d"><label>Temperature changes</label></div>
-                    </div>
+                    <div class="question-text">10. Before email existed, people sent _________________ messages through wires for quick communication.</div>
+                    <input type="text" class="text-input" name="q10">
                 </div>
             </div>
 
-            <!-- SECTION B: Fill in the Blank -->
+            <!-- SECTION B: Prefix & Suffix -->
             <div class="section">
-                <div class="word-bank">
-                    <strong>Word Bank for Section B:</strong>
-                    <p>biography, geography, graph, paragraph, autograph, telegram, monogram, photography, demographic, epigram</p>
-                </div>
-
-                <div class="section-title">SECTION B: Fill in the Blank (10 points)</div>
+                <div class="section-title">SECTION B: Prefix & Suffix Transformations (5 points)</div>
 
                 <div class="question">
-                    <div class="question-text">11. The __________ of Thomas Edison explained how he invented the light bulb.</div>
+                    <div class="question-text">11. Add prefix auto- (self) to graph to make: ___________________</div>
                     <input type="text" class="text-input" name="q11">
                 </div>
 
                 <div class="question">
-                    <div class="question-text">12. Students often study __________ to learn about different countries, cities, and regions.</div>
+                    <div class="question-text">12. Add prefix photo- (light) to graph to make: ___________________</div>
                     <input type="text" class="text-input" name="q12">
                 </div>
 
                 <div class="question">
-                    <div class="question-text">13. The __________ showed the sales data for the company over the past year.</div>
+                    <div class="question-text">13. Add prefix geo- (earth) to graph to make: ___________________</div>
                     <input type="text" class="text-input" name="q13">
                 </div>
 
                 <div class="question">
-                    <div class="question-text">14. Each __________ in an essay should focus on one main idea.</div>
+                    <div class="question-text">14. Add prefix dia- (through) to gram to make: ___________________</div>
                     <input type="text" class="text-input" name="q14">
                 </div>
 
                 <div class="question">
-                    <div class="question-text">15. The celebrity signed an __________ on the album cover.</div>
+                    <div class="question-text">15. Add prefix tele- (distant) to gram to make: ___________________</div>
                     <input type="text" class="text-input" name="q15">
                 </div>
-
-                <div class="question">
-                    <div class="question-text">16. The old __________ message was decoded after 100 years.</div>
-                    <input type="text" class="text-input" name="q16">
-                </div>
-
-                <div class="question">
-                    <div class="question-text">17. The company embroidered a __________ with the owner's initials on the polo shirts.</div>
-                    <input type="text" class="text-input" name="q17">
-                </div>
-
-                <div class="question">
-                    <div class="question-text">18. This beautiful __________ of the sunset was taken by a professional photographer.</div>
-                    <input type="text" class="text-input" name="q18">
-                </div>
-
-                <div class="question">
-                    <div class="question-text">19. The __________ information showed that most people in the city live in apartments.</div>
-                    <input type="text" class="text-input" name="q19">
-                </div>
-
-                <div class="question">
-                    <div class="question-text">20. The writer ended his speech with a clever __________ that made everyone laugh.</div>
-                    <input type="text" class="text-input" name="q20">
-                </div>
             </div>
 
-            <!-- SECTION C: Prefix & Suffix -->
+            <!-- SECTION C: Comprehension -->
             <div class="section">
-                <div class="section-title">SECTION C: Prefix & Suffix Work (5 points)</div>
-
-                <div class="question">
-                    <div class="question-text">21. (bio- + graph + -y) A written account of someone's life: __________</div>
-                    <input type="text" class="text-input" name="q21">
-                </div>
-
-                <div class="question">
-                    <div class="question-text">22. (geo- + graph + -y) The study of Earth and its features: __________</div>
-                    <input type="text" class="text-input" name="q22">
-                </div>
-
-                <div class="question">
-                    <div class="question-text">23. (auto- + graph) A person's own signature or writing: __________</div>
-                    <input type="text" class="text-input" name="q23">
-                </div>
-
-                <div class="question">
-                    <div class="question-text">24. (tele- + gram) A message sent over long distances: __________</div>
-                    <input type="text" class="text-input" name="q24">
-                </div>
-
-                <div class="question">
-                    <div class="question-text">25. (mono- + gram) Two or more letters combined into one design: __________</div>
-                    <input type="text" class="text-input" name="q25">
-                </div>
-            </div>
-
-            <!-- SECTION D: Comprehension -->
-            <div class="section">
-                <div class="section-title">SECTION D: Comprehension & Short Answer (5 points)</div>
+                <div class="section-title">SECTION C: Reading Comprehension (8 points)</div>
 
                 <div style="background: #f0fff4; padding: 20px; border-radius: 8px; margin-bottom: 20px; border-left: 4px solid #27ae60;">
-                    <strong style="color: #27ae60; display: block; margin-bottom: 10px;">📖 Read the following passage:</strong>
+                    <strong style="color: #27ae60; display: block; margin-bottom: 10px;">Read the following passage:</strong>
                     <p style="color: #333; line-height: 1.8;">
-                        Lisa found an amazing <strong>biography</strong> of Thomas Edison that explained his life and inventions. Sam asked if she noticed how Edison studied <strong>geography</strong> to understand electricity in nature. Lisa showed him a <strong>graph</strong> that displayed how Edison's inventions changed and improved over time. Sam noticed an old <strong>autograph</strong> of Edison's signature, which could be valuable because it was handwritten by the famous inventor.
+                        Tom was researching for his history project and found some interesting materials. He discovered an old photograph of his great-grandfather from 1950. The image showed a detailed diagram of a historic machine. The photograph quality was excellent, showing every detail clearly with graphic precision.
+                        <br><br>
+                        Tom's teacher asked him to include a paragraph describing the photograph in his essay. She said, "Make it descriptive like a photograph that shows details clearly."
+                        <br><br>
+                        Tom also found his great-grandfather's autograph in an old letter. It was signed by hand and looked professional. Next, Tom watched an educational programme about photography and graphics design. During the programme, they showed how to create diagrams and graphics for presentations.
+                        <br><br>
+                        Tom learned that understanding geography helps historians understand where photographs were taken. The different locations and natural features in the photographs told stories about how people lived in different places during that time period.
                     </p>
                 </div>
 
                 <div class="question">
-                    <div class="question-text">26. What type of book did Lisa find about Thomas Edison?</div>
-                    <textarea class="text-input" name="q26" placeholder="Write your answer..."></textarea>
+                    <div class="question-text">16. What type of document did Tom discover from his great-grandfather?</div>
+                    <textarea class="text-input" name="q16" placeholder="Write your answer..."></textarea>
                 </div>
 
                 <div class="question">
-                    <div class="question-text">27. Why did Sam think Edison's study of geography was important?</div>
-                    <textarea class="text-input" name="q27" placeholder="Write your answer..."></textarea>
+                    <div class="question-text">17. Why did the teacher ask Tom to describe things with "graphic precision"?</div>
+                    <textarea class="text-input" name="q17" placeholder="Write your answer..."></textarea>
                 </div>
 
                 <div class="question">
-                    <div class="question-text">28. What information did the graph show about Edison's inventions?</div>
-                    <textarea class="text-input" name="q28" placeholder="Write your answer..."></textarea>
+                    <div class="question-text">18. What did Tom's autograph discovery tell us about his great-grandfather?</div>
+                    <textarea class="text-input" name="q18" placeholder="Write your answer..."></textarea>
                 </div>
 
                 <div class="question">
-                    <div class="question-text">29. Why would Edison's autograph be valuable?</div>
-                    <textarea class="text-input" name="q29" placeholder="Write your answer..."></textarea>
-                </div>
-
-                <div class="question">
-                    <div class="question-text">30. Explain how each root word appears in the passage (biography, geography, graph, autograph). (Use complete sentence)</div>
-                    <textarea class="text-input" name="q30" placeholder="Write your answer..."></textarea>
-                </div>
-            </div>
-
-            <!-- SECTION E: Application -->
-            <div class="section">
-                <div class="section-title">SECTION E: Application & Creative Thinking (5 points)</div>
-
-                <div class="question">
-                    <div class="question-text">31. Create your own sentence using the word "paragraph." Show that you understand the meaning.</div>
-                    <textarea class="text-input" name="q31" placeholder="Write your sentence..."></textarea>
-                </div>
-
-                <div class="question">
-                    <div class="question-text">32. Explain why both "graph" and "biography" are related to the root "graph," and what they have in common.</div>
-                    <textarea class="text-input" name="q32" placeholder="Write your explanation..."></textarea>
+                    <div class="question-text">19. How does geography relate to understanding the photographs in Tom's project?</div>
+                    <textarea class="text-input" name="q19" placeholder="Write your answer..."></textarea>
                 </div>
             </div>
 
             <div class="button-group">
-                <button type="submit" class="btn-submit">✓ Submit Quiz</button>
-                <button type="reset" class="btn-reset">↻ Reset</button>
+                <button type="submit" class="btn-submit">Submit Quiz</button>
+                <button type="reset" class="btn-reset">Reset</button>
             </div>
 
             <div class="results" id="results">
-                <h2>📊 Quiz Complete!</h2>
+                <h2>Quiz Results</h2>
                 <div class="score-display" id="scoreDisplay">0</div>
                 <div class="score-percent" id="scorePercent">0%</div>
                 <div class="feedback" id="feedbackText"></div>
 
                 <div class="answer-key">
-                    <h3>📋 Answer Review</h3>
+                    <h3>Answer Review</h3>
                     <div id="answerReview"></div>
                 </div>
             </div>
@@ -641,38 +485,25 @@
     <script>
         document.getElementById('studentDate').valueAsDate = new Date();
 
-        const mcAnswers = {
-            q1: {correct: 'b', text: 'Write, record, or draw'},
-            q2: {correct: 'b', text: 'A written account of someone\'s life'},
-            q3: {correct: 'b', text: 'Draw or visualize data and information'},
-            q4: {correct: 'b', text: 'The description or writing of Earth and its people'},
-            q5: {correct: 'c', text: 'A person\'s own signature or handwriting'},
-            q6: {correct: 'b', text: 'The system of sending messages over long distances using signals'},
-            q7: {correct: 'b', text: 'A section of writing dealing with a single topic'},
-            q8: {correct: 'b', text: 'Two or more letters combined into one design or symbol'},
-            q9: {correct: 'a', text: 'auto- (self)'},
-            q10: {correct: 'b', text: 'Earthquake vibrations and movements in the Earth'}
-        };
-
         const blankAnswers = {
-            q11: ['biography'],
-            q12: ['geography'],
-            q13: ['graph'],
-            q14: ['paragraph'],
-            q15: ['autograph'],
-            q16: ['telegram'],
-            q17: ['monogram'],
-            q18: ['photography'],
-            q19: ['demographic'],
-            q20: ['epigram']
+            q1: ['graph'],
+            q2: ['graphic'],
+            q3: ['graphics'],
+            q4: ['paragraph'],
+            q5: ['autograph'],
+            q6: ['photograph'],
+            q7: ['geography'],
+            q8: ['diagram'],
+            q9: ['programme', 'program'],
+            q10: ['telegram']
         };
 
         const prefixAnswers = {
-            q21: ['biography'],
-            q22: ['geography'],
-            q23: ['autograph'],
-            q24: ['telegram'],
-            q25: ['monogram']
+            q11: ['autograph'],
+            q12: ['photograph'],
+            q13: ['geography'],
+            q14: ['diagram'],
+            q15: ['telegram']
         };
 
         document.getElementById('quizForm').addEventListener('submit', function(e) {
@@ -682,27 +513,11 @@
 
         function calculateScore() {
             let score = 0;
-            let totalPoints = 60;
+            let totalPoints = 23;
             let answers = [];
 
-            // SECTION A: Multiple Choice
+            // SECTION A: Fill in the Blank (10 points)
             for (let i = 1; i <= 10; i++) {
-                const selected = document.querySelector(`input[name="q${i}"]:checked`);
-                const isCorrect = selected && selected.value === mcAnswers[`q${i}`].correct;
-
-                if (isCorrect) score += 1;
-
-                answers.push({
-                    question: i,
-                    type: 'mc',
-                    isCorrect: isCorrect,
-                    correct: mcAnswers[`q${i}`].text,
-                    student: selected ? selected.parentElement.textContent.trim() : '(No answer selected)'
-                });
-            }
-
-            // SECTION B: Fill in the Blank
-            for (let i = 11; i <= 20; i++) {
                 const input = document.querySelector(`input[name="q${i}"]`);
                 const userAnswer = input.value.toLowerCase().trim();
                 let isCorrect = false;
@@ -725,8 +540,8 @@
                 });
             }
 
-            // SECTION C: Prefix & Suffix
-            for (let i = 21; i <= 25; i++) {
+            // SECTION B: Prefix & Suffix (5 points)
+            for (let i = 11; i <= 15; i++) {
                 const input = document.querySelector(`input[name="q${i}"]`);
                 const userAnswer = input.value.toLowerCase().trim();
                 let isCorrect = false;
@@ -738,7 +553,7 @@
                     }
                 }
 
-                if (isCorrect) score += 2;
+                if (isCorrect) score += 1;
 
                 answers.push({
                     question: i,
@@ -749,18 +564,10 @@
                 });
             }
 
-            // SECTION D & E: Short answers (shown but not auto-scored)
-            for (let i = 26; i <= 32; i++) {
+            // SECTION C: Comprehension (not auto-scored)
+            for (let i = 16; i <= 19; i++) {
                 const textarea = document.querySelector(`textarea[name="q${i}"]`);
                 const userAnswer = textarea.value.trim();
-
-                if (i <= 30) {
-                    if (userAnswer.length > 20) score += 3;
-                    else if (userAnswer.length > 0) score += 1.5;
-                } else {
-                    if (userAnswer.length > 30) score += 5;
-                    else if (userAnswer.length > 0) score += 2.5;
-                }
 
                 answers.push({
                     question: i,
@@ -779,15 +586,15 @@
 
             let feedback = '';
             if (percentage >= 90) {
-                feedback = '🌟 Excellent! You have mastered this lesson!';
+                feedback = 'Excellent! You have mastered this lesson!';
             } else if (percentage >= 80) {
-                feedback = '👏 Great job! You have a strong understanding of these vocabulary words.';
+                feedback = 'Great job! You have a strong understanding of these vocabulary words.';
             } else if (percentage >= 70) {
-                feedback = '📚 Good work! Review the words you missed to strengthen your knowledge.';
+                feedback = 'Good work! Review the words you missed to strengthen your knowledge.';
             } else if (percentage >= 60) {
-                feedback = '⚠️ You need more practice. Go back to the flashcards and review the vocabulary.';
+                feedback = 'You need more practice. Go back to the flashcards and review the vocabulary.';
             } else {
-                feedback = '❌ Please study the vocabulary more thoroughly before taking the quiz again.';
+                feedback = 'Please study the vocabulary more thoroughly before taking the quiz again.';
             }
 
             document.getElementById('feedbackText').innerHTML = feedback;
@@ -795,15 +602,7 @@
             // Build answer review
             let reviewHTML = '';
             answers.forEach(ans => {
-                if (ans.type === 'mc') {
-                    reviewHTML += `
-                        <div class="answer-item ${ans.isCorrect ? 'correct' : 'incorrect'}">
-                            <div class="question-num">Q${ans.question} ${ans.isCorrect ? '<span class="correct-label">✓ CORRECT</span>' : '<span class="incorrect-label">✗ INCORRECT</span>'}</div>
-                            <div class="correct-answer">Correct Answer: ${ans.correct}</div>
-                            <div class="student-answer">Your Answer: ${ans.student}</div>
-                        </div>
-                    `;
-                } else if (ans.type === 'blank' || ans.type === 'prefix') {
+                if (ans.type === 'blank' || ans.type === 'prefix') {
                     reviewHTML += `
                         <div class="answer-item ${ans.isCorrect ? 'correct' : 'incorrect'}">
                             <div class="question-num">Q${ans.question} ${ans.isCorrect ? '<span class="correct-label">✓ CORRECT</span>' : '<span class="incorrect-label">✗ INCORRECT</span>'}</div>
