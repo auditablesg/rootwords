@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 5C: Root 'sens/sent' - Complete Quiz</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            color: #27ae60;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .header-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .header-info label {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header-info label span {
+            font-weight: bold;
+            color: #27ae60;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        .header-info input {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .word-bank {
+            background: #d5f4e6;
+            border: 2px solid #27ae60;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .word-bank strong {
+            color: #27ae60;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .word-bank p {
+            color: #333;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .question {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #f9f9f9;
+            border-left: 4px solid #27ae60;
+            border-radius: 8px;
+        }
+
+        .question-text {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        input[type="text"],
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+            margin-bottom: 10px;
+        }
+
+        textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .option:hover {
+            background: #f0f0f0;
+            border-color: #27ae60;
+        }
+
+        .option input[type="radio"] {
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+        .option label {
+            margin: 0;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .dialogue-section {
+            background: #f5f5f5;
+            border-left: 4px solid #27ae60;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        .dialogue-section strong {
+            color: #27ae60;
+            display: block;
+            margin-top: 10px;
+            margin-bottom: 5px;
+        }
+
+        .answer-display {
+            background: #fff3cd;
+            border: 1px solid #27ae60;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            display: none;
+            font-size: 14px;
+        }
+
+        .answer-display.show {
+            display: block;
+        }
+
+        .answer-display strong {
+            color: #27ae60;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(39, 174, 96, 0.3);
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+            border: 2px solid #27ae60;
+        }
+
+        .btn-secondary:hover {
+            background: #27ae60;
+            color: white;
+        }
+
+        .score-display {
+            background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .score-display.show {
+            display: block;
+        }
+
+        .instructions {
+            background: #fff9e6;
+            border-left: 4px solid #27ae60;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+
+        .instructions p {
+            margin: 0;
+            color: #333;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Lesson 5C: Root 'sens/sent' (Feel/Perceive) - Complete Quiz</h1>
+        <p class="subtitle">Instructions: Answer all questions to the best of your ability.</p>
+
+        <form id="quizForm">
+            <div class="header-info">
+                <label>
+                    <span>Name:</span>
+                    <input type="text" id="studentName" placeholder="Enter your name">
+                </label>
+                <label>
+                    <span>Date:</span>
+                    <input type="text" id="studentDate" placeholder="Enter the date">
+                </label>
+            </div>
+
+            <!-- SECTION A: Fill in the Blank -->
+            <div class="section">
+                <div class="section-title">SECTION A: Fill in the Blank (12 points)</div>
+
+                <div class="word-bank">
+                    <strong>Word Bank:</strong>
+                    <p>sense, sensitive, sensitivity, sensible, sensory, sentiment, sentimental, incentive, consent, dissent, resent</p>
+                </div>
+
+                <div class="instructions">
+                    <p><strong>Instructions:</strong> Fill in each blank with the correct word from the word bank. Each word is used only once.</p>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">1. The five _____________ organs allow humans to perceive the world around them through sight, sound, taste, smell, and touch.</div>
+                    <input type="text" class="answer" data-section="A" data-answer="sensory">
+                </div>
+
+                <div class="question">
+                    <div class="question-text">2. A good _____________ of direction helped the explorer navigate through the dense forest without getting lost.</div>
+                    <input type="text" class="answer" data-section="A" data-answer="sense">
+                </div>
+
+                <div class="question">
+                    <div class="question-text">3. The _____________ choice for winter is to wear warm clothing instead of light summer clothes.</div>
+                    <input type="text" class="answer" data-section="A" data-answer="sensible">
+                </div>
+
+                <div class="question">
+                    <div class="question-text">4. Her _____________ nature made her cry during sad movies and feel deeply about other people's problems.</div>
+                    <input type="text" class="answer" data-section="A" data-answer="sensitive">
+                </div>
+
+                <div class="question">
+                    <div class="question-text">5. He had to obtain parental _____________ before he could go on the school field trip.</div>
+                    <input type="text" class="answer" data-section="A" data-answer="consent">
+                </div>
+
+                <div class="question">
+                    <div class="question-text">6. The teacher showed _____________ for students' feelings by giving them extra time when they struggled with assignments.</div>
+                    <input type="text" class="answer" data-section="A" data-answer="sensitivity">
+                </div>
+
+                <div class="question">
+                    <div class="question-text">7. Some musicians _____________ the fact that critics did not recognize their talent during their lifetime.</div>
+                    <input type="text" class="answer" data-section="A" data-answer="resent">
+                </div>
+
+                <div class="question">
+                    <div class="question-text">8. The old diary contained many _____________ memories from her childhood that she treasured dearly.</div>
+                    <input type="text" class="answer" data-section="A" data-answer="sentimental">
+                </div>
+
+                <div class="question">
+                    <div class="question-text">9. The company offered a pay raise as an _____________ to encourage employees to meet their sales targets.</div>
+                    <input type="text" class="answer" data-section="A" data-answer="incentive">
+                </div>
+
+                <div class="question">
+                    <div class="question-text">10. Even though many people supported the new policy, there was _____________ from those who thought it was unfair.</div>
+                    <input type="text" class="answer" data-section="A" data-answer="dissent">
+                </div>
+
+                <div class="question">
+                    <div class="question-text">11. _____________ hearing means someone can detect very quiet sounds that others might miss.</div>
+                    <input type="text" class="answer" data-section="A" data-answer="sensitive">
+                </div>
+
+                <div class="question">
+                    <div class="question-text">12. The _____________ in his voice showed that he still felt strongly about the unfair treatment he had experienced.</div>
+                    <input type="text" class="answer" data-section="A" data-answer="sentiment">
+                </div>
+            </div>
+
+            <!-- SECTION B: Prefix & Suffix Transformations -->
+            <div class="section">
+                <div class="section-title">SECTION B: Prefix & Suffix Transformations (5 points)</div>
+
+                <div class="instructions">
+                    <p><strong>Instructions:</strong> Use the prefix, root, and suffix combinations to identify the correct word.</p>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">13. (sens + -ible) Practical and wise, showing good judgment: _____________</div>
+                    <input type="text" class="answer" data-section="B" data-answer="sensible">
+                </div>
+
+                <div class="question">
+                    <div class="question-text">14. (sent + -al) Strongly influenced by feelings or memories: _____________</div>
+                    <input type="text" class="answer" data-section="B" data-answer="sentimental">
+                </div>
+
+                <div class="question">
+                    <div class="question-text">15. (con- + sent) Permission or agreement for something to happen: _____________</div>
+                    <input type="text" class="answer" data-section="B" data-answer="consent">
+                </div>
+
+                <div class="question">
+                    <div class="question-text">16. (dis- + sent) Strong disagreement with an official opinion: _____________</div>
+                    <input type="text" class="answer" data-section="B" data-answer="dissent">
+                </div>
+
+                <div class="question">
+                    <div class="question-text">17. (re- + sent) To feel bitter or angry about something: _____________</div>
+                    <input type="text" class="answer" data-section="B" data-answer="resent">
+                </div>
+            </div>
+
+            <!-- SECTION C: Dialogue & Text Comprehension -->
+            <div class="section">
+                <div class="section-title">SECTION C: Dialogue & Text Comprehension (13 points)</div>
+
+                <div class="instructions">
+                    <p><strong>Instructions:</strong> Read the dialogue below, then fill in the blanks and answer the comprehension questions.</p>
+                </div>
+
+                <div class="dialogue-section">
+                    <strong>Dialogue:</strong>
+                    <p><strong>Dr. Chen:</strong> "Class, today we're discussing how the _____________ (sensory/sensitivity) nervous system works. We receive information through our five _____________ (sentiment/senses) every moment."</p>
+
+                    <input type="text" class="answer" data-section="C" data-answer="sensory" placeholder="Fill in blank 1">
+                    <input type="text" class="answer" data-section="C" data-answer="senses" placeholder="Fill in blank 2">
+
+                    <p><strong>Student A:</strong> "What if someone is very _____________ (sensible/sensitive) and easily hurt by criticism?"</p>
+
+                    <input type="text" class="answer" data-section="C" data-answer="sensitive" placeholder="Fill in blank 3">
+
+                    <p><strong>Dr. Chen:</strong> "That's a valid concern. _____________ (Sensitivity/Sensible) differs from one person to the next. Some people might _____________ (resent/consent) harsh feedback, while others can handle it better."</p>
+
+                    <input type="text" class="answer" data-section="C" data-answer="Sensitivity" placeholder="Fill in blank 4">
+                    <input type="text" class="answer" data-section="C" data-answer="resent" placeholder="Fill in blank 5">
+
+                    <p><strong>Student B:</strong> "Is it always bad to be _____________ (sentimental/sensory) about things?"</p>
+
+                    <input type="text" class="answer" data-section="C" data-answer="sentimental" placeholder="Fill in blank 6">
+
+                    <p><strong>Dr. Chen:</strong> "Not at all. Being _____________ (sentimental/incentive) allows people to treasure memories and feel connected to their past. However, it's also _____________ (sensible/resent) to make decisions based on logic, not just emotions."</p>
+
+                    <input type="text" class="answer" data-section="C" data-answer="sentimental" placeholder="Fill in blank 7">
+                    <input type="text" class="answer" data-section="C" data-answer="sensible" placeholder="Fill in blank 8">
+
+                    <p><strong>Student C:</strong> "What about when groups disagree?"</p>
+
+                    <p><strong>Dr. Chen:</strong> "That's healthy _____________ (sentiment/dissent). When people disagree respectfully, society moves forward. The key _____________ (incentive/consent) for good discussion is understanding each perspective with _____________ (sensitivity/sensory) and respect."</p>
+
+                    <input type="text" class="answer" data-section="C" data-answer="dissent" placeholder="Fill in blank 9">
+                    <input type="text" class="answer" data-section="C" data-answer="incentive" placeholder="Fill in blank 10">
+                    <input type="text" class="answer" data-section="C" data-answer="sensitivity" placeholder="Fill in blank 11">
+                </div>
+
+                <div class="question">
+                    <div class="question-text">22. According to Dr. Chen, what are the five ways humans receive information about the world?</div>
+                    <textarea class="answer" data-section="C" data-answer="The five senses (sight, hearing, taste, smell, touch)"></textarea>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">23. Why might someone who is very sensitive resent harsh criticism?</div>
+                    <textarea class="answer" data-section="C" data-answer="Because they perceive harsh feedback as a personal attack due to their heightened emotional sensitivity"></textarea>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">24. What does Dr. Chen say is positive about being sentimental?</div>
+                    <textarea class="answer" data-section="C" data-answer="It allows people to treasure memories, feel connected to their past, and appreciate the emotional value of experiences"></textarea>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">25. What does Dr. Chen say is the key incentive for good discussion?</div>
+                    <textarea class="answer" data-section="C" data-answer="Understanding each perspective with sensitivity and respect"></textarea>
+                </div>
+            </div>
+
+            <!-- SECTION D: Multiple Choice -->
+            <div class="section">
+                <div class="section-title">SECTION D: Multiple Choice (5 points)</div>
+
+                <div class="instructions">
+                    <p><strong>Instructions:</strong> Select the best answer for each question based on understanding root words.</p>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">26. What does the root "sens/sent" mean?</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q26" value="Write or describe"> Write or describe
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q26" value="Feel, perceive, sense"> Feel, perceive, sense
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q26" value="Time or order"> Time or order
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q26" value="Lead or guide"> Lead or guide
+                        </label>
+                    </div>
+                    <div class="answer-display" data-answer="Feel, perceive, sense"></div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">27. Which word means "easily affected by feelings or pain"?</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q27" value="Sensible"> Sensible
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q27" value="Sensory"> Sensory
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q27" value="Sensitive"> Sensitive
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q27" value="Sentiment"> Sentiment
+                        </label>
+                    </div>
+                    <div class="answer-display" data-answer="Sensitive"></div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">28. What does "incentive" mean?</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q28" value="A feeling of sadness"> A feeling of sadness
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q28" value="Something that motivates or encourages action"> Something that motivates or encourages action
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q28" value="Permission to do something"> Permission to do something
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q28" value="A disagreement"> A disagreement
+                        </label>
+                    </div>
+                    <div class="answer-display" data-answer="Something that motivates or encourages action"></div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">29. If someone "dissents," they are:</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q29" value="Agreeing with everyone"> Agreeing with everyone
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q29" value="Feeling happy"> Feeling happy
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q29" value="Disagreeing respectfully"> Disagreeing respectfully
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q29" value="Creating memories"> Creating memories
+                        </label>
+                    </div>
+                    <div class="answer-display" data-answer="Disagreeing respectfully"></div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">30. What is the difference between "consent" and "dissent"?</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q30" value="Consent means maybe, dissent means no"> Consent means maybe, dissent means no
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q30" value="Consent means agreement, dissent means disagreement"> Consent means agreement, dissent means disagreement
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q30" value="Consent is about feelings, dissent is about logic"> Consent is about feelings, dissent is about logic
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q30" value="They mean the same thing"> They mean the same thing
+                        </label>
+                    </div>
+                    <div class="answer-display" data-answer="Consent means agreement, dissent means disagreement"></div>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button type="button" class="btn-primary" onclick="submitQuiz()">Submit Quiz</button>
+                <button type="button" class="btn-secondary" onclick="resetForm()">Reset</button>
+                <button type="button" class="btn-secondary" onclick="toggleAnswers()">Show Answers</button>
+            </div>
+        </form>
+
+        <div class="score-display" id="scoreDisplay"></div>
+    </div>
+
+    <script>
+        function submitQuiz() {
+            let score = 0;
+            let totalPoints = 35;
+
+            // Check Section A (12 points)
+            const sectionAAnswers = document.querySelectorAll('input[data-section="A"]');
+            sectionAAnswers.forEach((input) => {
+                if (input.value.toLowerCase().trim() === input.dataset.answer.toLowerCase()) {
+                    score += 1;
+                }
+            });
+
+            // Check Section B (5 points)
+            const sectionBAnswers = document.querySelectorAll('input[data-section="B"]');
+            sectionBAnswers.forEach((input) => {
+                if (input.value.toLowerCase().trim() === input.dataset.answer.toLowerCase()) {
+                    score += 1;
+                }
+            });
+
+            // Check Section C (13 points - 11 fill-in + 4 comprehension)
+            const sectionCAnswers = document.querySelectorAll('input[data-section="C"], textarea[data-section="C"]');
+            sectionCAnswers.forEach((input) => {
+                const userAnswer = input.value.toLowerCase().trim();
+                const correctAnswer = input.dataset.answer.toLowerCase().trim();
+                if (userAnswer === correctAnswer || userAnswer.includes(correctAnswer.split('/')[0])) {
+                    score += 1;
+                }
+            });
+
+            // Check Section D (5 points)
+            const mcQuestions = ['q26', 'q27', 'q28', 'q29', 'q30'];
+            mcQuestions.forEach((qName) => {
+                const selected = document.querySelector(`input[name="${qName}"]:checked`);
+                if (selected) {
+                    const correctAnswer = selected.closest('.question').querySelector('.answer-display').dataset.answer;
+                    if (selected.value === correctAnswer) {
+                        score += 1;
+                    }
+                }
+            });
+
+            // Display score
+            const percentScore = (score / totalPoints * 100).toFixed(1);
+            const scoreDisplay = document.getElementById('scoreDisplay');
+            scoreDisplay.innerHTML = `
+                <div>Score: ${score} / ${totalPoints} (${percentScore}%)</div>
+                <div style="font-size: 14px; margin-top: 10px;">Check your answers below to see which ones were correct.</div>
+            `;
+            scoreDisplay.classList.add('show');
+            window.scrollTo(0, 0);
+        }
+
+        function toggleAnswers() {
+            const answers = document.querySelectorAll('.answer-display');
+            answers.forEach((answer) => {
+                answer.classList.toggle('show');
+            });
+        }
+
+        function resetForm() {
+            document.getElementById('quizForm').reset();
+            document.getElementById('scoreDisplay').classList.remove('show');
+            const answers = document.querySelectorAll('.answer-display');
+            answers.forEach((answer) => {
+                answer.classList.remove('show');
+            });
+            window.scrollTo(0, 0);
+        }
+
+        // Add answer feedback on change
+        document.querySelectorAll('.answer-display').forEach((display) => {
+            const question = display.closest('.question');
+            const inputs = question.querySelectorAll('input[type="radio"]');
+            inputs.forEach((input) => {
+                input.addEventListener('change', () => {
+                    display.innerHTML = `<strong>Correct Answer:</strong> ${display.dataset.answer}`;
+                });
+            });
+        });
+    </script>
+</body>
+</html>

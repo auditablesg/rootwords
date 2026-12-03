@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 5B: Root 'pel/puls' - Complete Quiz</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #c0392b 0%, #a93226 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            color: #c0392b;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .header-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .header-info label {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header-info label span {
+            font-weight: bold;
+            color: #c0392b;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        .header-info input {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .word-bank {
+            background: #fff5f5;
+            border: 2px solid #c0392b;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .word-bank strong {
+            color: #c0392b;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .word-bank p {
+            color: #333;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            background: linear-gradient(135deg, #c0392b 0%, #a93226 100%);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .question {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #f9f9f9;
+            border-left: 4px solid #c0392b;
+            border-radius: 8px;
+        }
+
+        .question-text {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        input[type="text"],
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+            margin-bottom: 10px;
+        }
+
+        textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .option:hover {
+            background: #f0f0f0;
+            border-color: #c0392b;
+        }
+
+        .option input[type="radio"] {
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+        .option label {
+            margin: 0;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .dialogue-section {
+            background: #f5f5f5;
+            border-left: 4px solid #c0392b;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        .dialogue-section strong {
+            color: #c0392b;
+            display: block;
+            margin-top: 10px;
+            margin-bottom: 5px;
+        }
+
+        .answer-display {
+            background: #fff3cd;
+            border: 1px solid #c0392b;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            display: none;
+            font-size: 14px;
+        }
+
+        .answer-display.show {
+            display: block;
+        }
+
+        .answer-display strong {
+            color: #c0392b;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #c0392b 0%, #a93226 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(192, 57, 43, 0.3);
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+            border: 2px solid #c0392b;
+        }
+
+        .btn-secondary:hover {
+            background: #c0392b;
+            color: white;
+        }
+
+        .score-display {
+            background: linear-gradient(135deg, #c0392b 0%, #a93226 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .score-display.show {
+            display: block;
+        }
+
+        .instructions {
+            background: #fff9e6;
+            border-left: 4px solid #c0392b;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+
+        .instructions p {
+            margin: 0;
+            color: #333;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Lesson 5B: Root 'pel/puls' (Drive/Push) - Complete Quiz</h1>
+        <p class="subtitle">Instructions: Answer all questions to the best of your ability.</p>
+
+        <form id="quizForm">
+            <div class="header-info">
+                <label>
+                    <span>Name:</span>
+                    <input type="text" id="studentName" placeholder="Enter your name">
+                </label>
+                <label>
+                    <span>Date:</span>
+                    <input type="text" id="studentDate" placeholder="Enter the date">
+                </label>
+            </div>
+
+            <!-- SECTION A: Fill in the Blank -->
+            <div class="section">
+                <div class="section-title">SECTION A: Fill in the Blank (12 points)</div>
+
+                <div class="word-bank">
+                    <strong>Word Bank:</strong>
+                    <p>pulse, compel, compelling, compulsory, propel, propeller, repel, repulsive, expel, expulsion, impulse, impulsive</p>
+                </div>
+
+                <div class="instructions">
+                    <p><strong>Instructions:</strong> Fill in each blank with the correct word from the word bank. Each word is used only once.</p>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">1. The doctor felt the patient's _____________ to check the heartbeat and monitor his health condition.</div>
+                    <input type="text" class="answer" data-section="A" data-answer="pulse">
+                </div>
+
+                <div class="question">
+                    <div class="question-text">2. The principal had to _____________ three students from school for violating the drug policy.</div>
+                    <input type="text" class="answer" data-section="A" data-answer="expel">
+                </div>
+
+                <div class="question">
+                    <div class="question-text">3. The government passed a law that makes military service _____________ for all citizens.</div>
+                    <input type="text" class="answer" data-section="A" data-answer="compulsory">
+                </div>
+
+                <div class="question">
+                    <div class="question-text">4. The movie had such a _____________ storyline that people stayed in the theater until the very end.</div>
+                    <input type="text" class="answer" data-section="A" data-answer="compelling">
+                </div>
+
+                <div class="question">
+                    <div class="question-text">5. Using special chemicals, scientists can _____________ certain insects away from crops and agricultural fields.</div>
+                    <input type="text" class="answer" data-section="A" data-answer="repel">
+                </div>
+
+                <div class="question">
+                    <div class="question-text">6. The _____________ on the helicopter started spinning faster as it prepared to take off.</div>
+                    <input type="text" class="answer" data-section="A" data-answer="propeller">
+                </div>
+
+                <div class="question">
+                    <div class="question-text">7. His _____________ purchase of the concert ticket without thinking twice proved to be very foolish.</div>
+                    <input type="text" class="answer" data-section="A" data-answer="impulsive">
+                </div>
+
+                <div class="question">
+                    <div class="question-text">8. An electric motor will _____________ the wheels of this electric car to move it forward.</div>
+                    <input type="text" class="answer" data-section="A" data-answer="propel">
+                </div>
+
+                <div class="question">
+                    <div class="question-text">9. The awful smell in the old, abandoned house was truly _____________ to anyone who entered it.</div>
+                    <input type="text" class="answer" data-section="A" data-answer="repulsive">
+                </div>
+
+                <div class="question">
+                    <div class="question-text">10. Teachers cannot _____________ students to do their homework because they have free will.</div>
+                    <input type="text" class="answer" data-section="A" data-answer="compel">
+                </div>
+
+                <div class="question">
+                    <div class="question-text">11. Acting without thinking is an _____________ that many young people struggle to control.</div>
+                    <input type="text" class="answer" data-section="A" data-answer="impulse">
+                </div>
+
+                <div class="question">
+                    <div class="question-text">12. The _____________ of the student was necessary because his behavior threatened the safety of others.</div>
+                    <input type="text" class="answer" data-section="A" data-answer="expulsion">
+                </div>
+            </div>
+
+            <!-- SECTION B: Prefix & Suffix Transformations -->
+            <div class="section">
+                <div class="section-title">SECTION B: Prefix & Suffix Transformations (5 points)</div>
+
+                <div class="instructions">
+                    <p><strong>Instructions:</strong> Use the prefix, root, and suffix combinations to identify the correct word.</p>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">13. (com- + pel) To force or drive someone to do something: _____________</div>
+                    <input type="text" class="answer" data-section="B" data-answer="compel">
+                </div>
+
+                <div class="question">
+                    <div class="question-text">14. (pro- + pel + -er) A device with spinning blades that pushes a boat or aircraft: _____________</div>
+                    <input type="text" class="answer" data-section="B" data-answer="propeller">
+                </div>
+
+                <div class="question">
+                    <div class="question-text">15. (re- + pel) To drive back or force away: _____________</div>
+                    <input type="text" class="answer" data-section="B" data-answer="repel">
+                </div>
+
+                <div class="question">
+                    <div class="question-text">16. (ex- + puls + -ion) The act of forcing someone out of a school: _____________</div>
+                    <input type="text" class="answer" data-section="B" data-answer="expulsion">
+                </div>
+
+                <div class="question">
+                    <div class="question-text">17. (im- + puls + -ive) Acting suddenly without careful thought: _____________</div>
+                    <input type="text" class="answer" data-section="B" data-answer="impulsive">
+                </div>
+            </div>
+
+            <!-- SECTION C: Dialogue & Text Comprehension -->
+            <div class="section">
+                <div class="section-title">SECTION C: Dialogue & Text Comprehension (13 points)</div>
+
+                <div class="instructions">
+                    <p><strong>Instructions:</strong> Read the dialogue below, then fill in the blanks and answer the comprehension questions.</p>
+                </div>
+
+                <div class="dialogue-section">
+                    <strong>Dialog:</strong>
+                    <p><strong>Teacher:</strong> "Class, I have an important announcement. The school's rules are _____________ (compulsory/impulse), and you must follow them. Today we'll discuss why some students might be _____________ (expel/repelled) from school."</p>
+
+                    <input type="text" class="answer" data-section="C" data-answer="compulsory" placeholder="Fill in blank 1">
+                    <input type="text" class="answer" data-section="C" data-answer="expel" placeholder="Fill in blank 2">
+
+                    <p><strong>Student A:</strong> "What could make someone be expelled?"</p>
+
+                    <p><strong>Teacher:</strong> "The most serious violations _____________ (repel/compel) the administration to take action. For example, violence can _____________ (propel/repulsive) a student out of this institution."</p>
+
+                    <input type="text" class="answer" data-section="C" data-answer="compel" placeholder="Fill in blank 3">
+                    <input type="text" class="answer" data-section="C" data-answer="propel" placeholder="Fill in blank 4">
+
+                    <p><strong>Student B:</strong> "That sounds harsh, but I understand the need to maintain order."</p>
+
+                    <p><strong>Teacher:</strong> "Yes, and it's important to control your _____________ (pulse/impulse) to act without thinking. Making _____________ (compulsive/compelling) arguments about your behavior doesn't change the rules. The _____________ (propeller/expulsion) process is designed to protect everyone's safety."</p>
+
+                    <input type="text" class="answer" data-section="C" data-answer="impulse" placeholder="Fill in blank 5">
+                    <input type="text" class="answer" data-section="C" data-answer="compelling" placeholder="Fill in blank 6">
+                    <input type="text" class="answer" data-section="C" data-answer="expulsion" placeholder="Fill in blank 7">
+
+                    <p><strong>Student C:</strong> "What if someone feels the urge to break the rules?"</p>
+
+                    <p><strong>Teacher:</strong> "That's when you need discipline—don't let an _____________ (impulse/compel) drive you to make a mistake. Instead, let _____________ (compelling/repulsive) reasons guide your decisions, like your future success and your dreams."</p>
+
+                    <input type="text" class="answer" data-section="C" data-answer="impulse" placeholder="Fill in blank 8">
+                    <input type="text" class="answer" data-section="C" data-answer="compelling" placeholder="Fill in blank 9">
+                </div>
+
+                <div class="question">
+                    <div class="question-text">22. According to the teacher, are school rules optional or mandatory?</div>
+                    <textarea class="answer" data-section="C" data-answer="School rules are mandatory (not optional)"></textarea>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">23. What is an example of a serious violation that could lead to expulsion?</div>
+                    <textarea class="answer" data-section="C" data-answer="Violence or serious violations"></textarea>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">24. What quality does the teacher say is important to control in order to stay in school?</div>
+                    <textarea class="answer" data-section="C" data-answer="The impulse or urge to act without thinking"></textarea>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">25. How does the teacher suggest students should guide their decisions instead of acting on impulse?</div>
+                    <textarea class="answer" data-section="C" data-answer="By following compelling reasons like their future success and dreams"></textarea>
+                </div>
+            </div>
+
+            <!-- SECTION D: Multiple Choice -->
+            <div class="section">
+                <div class="section-title">SECTION D: Multiple Choice (5 points)</div>
+
+                <div class="instructions">
+                    <p><strong>Instructions:</strong> Select the best answer for each question based on understanding root words.</p>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">26. What does the prefix "com-" in "compel" mean?</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q26" value="Against"> Against
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q26" value="Together"> Together
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q26" value="Forward"> Forward
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q26" value="Out"> Out
+                        </label>
+                    </div>
+                    <div class="answer-display" data-answer="Together"></div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">27. Which word means "very interesting or convincing"?</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q27" value="repulsive"> repulsive
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q27" value="compulsory"> compulsory
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q27" value="compelling"> compelling
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q27" value="impulsive"> impulsive
+                        </label>
+                    </div>
+                    <div class="answer-display" data-answer="compelling"></div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">28. If a helicopter's "propeller" spins, it is doing what?</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q28" value="Moving backward"> Moving backward
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q28" value="Pushing the helicopter forward"> Pushing the helicopter forward
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q28" value="Creating sound"> Creating sound
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q28" value="Stopping rotation"> Stopping rotation
+                        </label>
+                    </div>
+                    <div class="answer-display" data-answer="Pushing the helicopter forward"></div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">29. What does "repel" mean?</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q29" value="To attract something"> To attract something
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q29" value="To push or drive something away"> To push or drive something away
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q29" value="To move forward"> To move forward
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q29" value="To make something spin"> To make something spin
+                        </label>
+                    </div>
+                    <div class="answer-display" data-answer="To push or drive something away"></div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">30. Which word best describes someone who acts without thinking?</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q30" value="compelling"> compelling
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q30" value="compulsory"> compulsory
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q30" value="impulsive"> impulsive
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q30" value="propeller"> propeller
+                        </label>
+                    </div>
+                    <div class="answer-display" data-answer="impulsive"></div>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button type="button" class="btn-primary" onclick="submitQuiz()">Submit Quiz</button>
+                <button type="button" class="btn-secondary" onclick="resetForm()">Reset</button>
+                <button type="button" class="btn-secondary" onclick="toggleAnswers()">Show Answers</button>
+            </div>
+        </form>
+
+        <div class="score-display" id="scoreDisplay"></div>
+    </div>
+
+    <script>
+        function submitQuiz() {
+            let score = 0;
+            let totalPoints = 35;
+
+            // Check Section A (12 points)
+            const sectionAAnswers = document.querySelectorAll('input[data-section="A"]');
+            sectionAAnswers.forEach((input) => {
+                if (input.value.toLowerCase().trim() === input.dataset.answer.toLowerCase()) {
+                    score += 1;
+                }
+            });
+
+            // Check Section B (5 points)
+            const sectionBAnswers = document.querySelectorAll('input[data-section="B"]');
+            sectionBAnswers.forEach((input) => {
+                if (input.value.toLowerCase().trim() === input.dataset.answer.toLowerCase()) {
+                    score += 1;
+                }
+            });
+
+            // Check Section C (13 points - 9 fill-in + 4 comprehension)
+            const sectionCAnswers = document.querySelectorAll('input[data-section="C"], textarea[data-section="C"]');
+            sectionCAnswers.forEach((input) => {
+                const userAnswer = input.value.toLowerCase().trim();
+                const correctAnswer = input.dataset.answer.toLowerCase().trim();
+                if (userAnswer === correctAnswer || userAnswer.includes(correctAnswer.split('/')[0])) {
+                    score += 1;
+                }
+            });
+
+            // Check Section D (5 points)
+            const mcQuestions = ['q26', 'q27', 'q28', 'q29', 'q30'];
+            mcQuestions.forEach((qName) => {
+                const selected = document.querySelector(`input[name="${qName}"]:checked`);
+                if (selected) {
+                    const correctAnswer = selected.closest('.question').querySelector('.answer-display').dataset.answer;
+                    if (selected.value === correctAnswer) {
+                        score += 1;
+                    }
+                }
+            });
+
+            // Display score
+            const percentScore = (score / totalPoints * 100).toFixed(1);
+            const scoreDisplay = document.getElementById('scoreDisplay');
+            scoreDisplay.innerHTML = `
+                <div>Score: ${score} / ${totalPoints} (${percentScore}%)</div>
+                <div style="font-size: 14px; margin-top: 10px;">Check your answers below to see which ones were correct.</div>
+            `;
+            scoreDisplay.classList.add('show');
+            window.scrollTo(0, 0);
+        }
+
+        function toggleAnswers() {
+            const answers = document.querySelectorAll('.answer-display');
+            answers.forEach((answer) => {
+                answer.classList.toggle('show');
+            });
+        }
+
+        function resetForm() {
+            document.getElementById('quizForm').reset();
+            document.getElementById('scoreDisplay').classList.remove('show');
+            const answers = document.querySelectorAll('.answer-display');
+            answers.forEach((answer) => {
+                answer.classList.remove('show');
+            });
+            window.scrollTo(0, 0);
+        }
+
+        // Add answer feedback on change
+        document.querySelectorAll('.answer-display').forEach((display) => {
+            const question = display.closest('.question');
+            const inputs = question.querySelectorAll('input[type="radio"]');
+            inputs.forEach((input) => {
+                input.addEventListener('change', () => {
+                    display.innerHTML = `<strong>Correct Answer:</strong> ${display.dataset.answer}`;
+                });
+            });
+        });
+    </script>
+</body>
+</html>

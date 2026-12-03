@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flashcards: Root SENS/SENT (Feel/Perceive)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            overflow: hidden;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #27ae60;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 16px;
+        }
+
+        .root-info {
+            background: linear-gradient(135deg, #d5f4e615 0%, #a9dfbf15 100%);
+            border-left: 4px solid #27ae60;
+            padding: 15px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+        }
+
+        .root-info strong {
+            color: #27ae60;
+            font-size: 18px;
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+            color: white;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(39, 174, 96, 0.3);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+            border: 2px solid #27ae60;
+        }
+
+        .btn-secondary:hover {
+            background: #27ae60;
+            color: white;
+        }
+
+        .btn-special {
+            background: #fff3cd;
+            color: #27ae60;
+            border: 2px solid #27ae60;
+        }
+
+        .btn-special:hover {
+            background: #27ae60;
+            color: white;
+        }
+
+        .progress {
+            text-align: center;
+            color: #27ae60;
+            font-weight: 600;
+            margin-bottom: 30px;
+            font-size: 18px;
+        }
+
+        .card-container {
+            perspective: 1000px;
+            margin-bottom: 30px;
+            height: 400px;
+            cursor: pointer;
+        }
+
+        .card {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+
+        .card.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .card-front {
+            background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+            color: white;
+            font-size: 48px;
+            font-weight: 700;
+        }
+
+        .card-back {
+            background: linear-gradient(135deg, #f5f7fa 0%, #d5f4e6 100%);
+            color: #333;
+            transform: rotateY(180deg);
+            flex-direction: column;
+            justify-content: center;
+            gap: 15px;
+            overflow-y: auto;
+            font-size: 14px;
+        }
+
+        .definition {
+            font-size: 16px;
+            font-weight: 600;
+            color: #27ae60;
+            line-height: 1.6;
+        }
+
+        .root-breakdown {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 3px solid #27ae60;
+        }
+
+        .root-breakdown strong {
+            color: #27ae60;
+        }
+
+        .chinese {
+            font-size: 16px;
+            color: #229954;
+            font-weight: 600;
+        }
+
+        .example {
+            background: #fff9e6;
+            padding: 10px;
+            border-radius: 6px;
+            font-style: italic;
+            line-height: 1.5;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .nav-buttons button {
+            flex: 1;
+            max-width: 150px;
+        }
+
+        .root-summary {
+            background: linear-gradient(135deg, #f5fff5 0%, #d5f4e6 100%);
+            border: 2px solid #27ae60;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+
+        .root-summary h3 {
+            color: #27ae60;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .root-summary ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .root-summary li {
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+            color: #333;
+        }
+
+        .root-summary li:before {
+            content: "▸";
+            color: #27ae60;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Root SENS/SENT (Feel/Perceive)</h1>
+            <p>Interactive Flashcards - Lesson 5C</p>
+        </div>
+
+        <div class="root-info">
+            <strong>🔑 Root Meaning:</strong> SENS/SENT = feel, perceive, sense
+        </div>
+
+        <div class="progress">Card <span id="current">1</span> of 11</div>
+
+        <div class="controls">
+            <button class="btn-secondary" onclick="shuffleCards()">Shuffle</button>
+            <button class="btn-secondary" onclick="resetCards()">Reset</button>
+            <button class="btn-special" onclick="toggleAnswersOnly()">Answers Only</button>
+        </div>
+
+        <div class="card-container" onclick="flipCard()">
+            <div class="card" id="mainCard">
+                <div class="card-face card-front">
+                    <div id="frontContent">SENSE</div>
+                </div>
+                <div class="card-face card-back">
+                    <div id="backContent"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="nav-buttons">
+            <button class="btn-primary" onclick="previousCard()" id="prevBtn">← Previous</button>
+            <button class="btn-primary" onclick="nextCard()" id="nextBtn">Next →</button>
+        </div>
+
+        <div class="root-summary">
+            <h3>📚 Root Summary</h3>
+            <ul>
+                <li><strong>Latin Root:</strong> SENS/SENT = feel, perceive, sense</li>
+                <li><strong>Key Prefixes:</strong> con- (together), dis- (not/against), re- (back/again), in- (into)</li>
+                <li><strong>Key Suffixes:</strong> -ible (able to), -itive (characterized by), -ity (quality), -ary/-ory (relating to)</li>
+                <li><strong>Memory Tip:</strong> SENSE is about perceiving through your five faculties. SENSITIVE means you feel emotions deeply. SENTIMENT is a feeling you carry. CONSENT means to agree (feel together). DISSENT means to disagree (feel against). RESENT means to feel angry (feel back/again negatively). These words all trace back to the concept of feeling and perceiving.</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        const flashcards = [
+            {
+                word: "SENSE",
+                meaning: "Any of the five physical faculties (sight, hearing, smell, taste, touch); good judgement",
+                root: "sens (feel, perceive)",
+                chinese: "感觉/意识/判断力 (gǎnjué/yìshí/pànduànlì)",
+                example: "Dogs have a keen sense of smell that helps them track scents easily."
+            },
+            {
+                word: "SENSITIVE",
+                meaning: "Easily affected by feelings, pain, or external changes; understanding others' feelings",
+                root: "sens (feel, perceive) + -itive (characterized by)",
+                chinese: "敏感的/体贴的 (mǐngǎn de/tǐtiē de)",
+                example: "Her sensitive nature made her aware of her friend's sadness even though he didn't say anything."
+            },
+            {
+                word: "SENSITIVITY",
+                meaning: "The quality of being easily affected or understanding others' feelings",
+                root: "sens (feel, perceive) + -itivity (quality of)",
+                chinese: "敏感性/敏感 (mǐngǎnxìng/mǐngǎn)",
+                example: "The artist's sensitivity to color allowed him to create beautiful paintings with perfect shades."
+            },
+            {
+                word: "SENSIBLE",
+                meaning: "Practical, wise, and showing good judgement",
+                root: "sens (feel, perceive) + -ible (able to)",
+                chinese: "明智的/理性的 (míngzhì de/lǐxìng de)",
+                example: "It was sensible of her to wear a warm coat because the weather forecast predicted heavy snow."
+            },
+            {
+                word: "SENSORY",
+                meaning: "Connected with the physical senses (sight, sound, touch, taste, smell)",
+                root: "sens (feel, perceive) + -ory (characterized by)",
+                chinese: "感官的 (gǎnguān de)",
+                example: "The museum created a sensory experience where visitors could touch different textures and materials."
+            },
+            {
+                word: "SENTIMENT",
+                meaning: "A feeling, opinion, or tender emotion",
+                root: "sent (feel, perceive)",
+                chinese: "感情/感受 (gǎnqíng/gǎnshòu)",
+                example: "The old photograph brought back many sentiments of love and nostalgia from his childhood."
+            },
+            {
+                word: "SENTIMENTAL",
+                meaning: "Strongly influenced by tender feelings, memories, or nostalgia",
+                root: "sent (feel, perceive) + -al (characterized by)",
+                chinese: "感情用事的/伤感的 (gǎnqíng yòngsì de/shānggǎn de)",
+                example: "She kept all her old letters in a box because she had sentimental attachment to them."
+            },
+            {
+                word: "INCENTIVE",
+                meaning: "Something that motivates or encourages a person to do something",
+                root: "in- (into) + cent (urge) + -ive (characterized by)",
+                chinese: "激励/动机 (jīlì/dòngjī)",
+                example: "The company offered a bonus as an incentive for employees to work harder and meet their goals."
+            },
+            {
+                word: "CONSENT",
+                meaning: "Permission or agreement for something to happen",
+                root: "con- (together) + sent (feel, perceive)",
+                chinese: "同意/许可 (tóngyì/xǔkě)",
+                example: "The parent had to give written consent before her child could participate in the school trip."
+            },
+            {
+                word: "DISSENT",
+                meaning: "Strong disagreement with an official opinion or majority decision",
+                root: "dis- (not/against) + sent (feel, perceive)",
+                chinese: "异议/反对 (yìyì/fǎnduì)",
+                example: "Several judges voiced their dissent against the controversial court decision in a written statement."
+            },
+            {
+                word: "RESENT",
+                meaning: "To feel bitter, angry, or offended about unfair treatment",
+                root: "re- (back/again) + sent (feel, perceive)",
+                chinese: "怨恨/愤恨 (yuànhèn/fènhèn)",
+                example: "She began to resent her older brother for always taking credit for her creative ideas."
+            }
+        ];
+
+        let currentIndex = 0;
+        let isFlipped = false;
+        let answersOnly = false;
+
+        function displayCard() {
+            const card = flashcards[currentIndex];
+            document.getElementById("current").textContent = currentIndex + 1;
+
+            if (answersOnly) {
+                document.getElementById("mainCard").classList.add("flipped");
+            } else {
+                document.getElementById("mainCard").classList.remove("flipped");
+            }
+            isFlipped = answersOnly;
+
+            document.getElementById("frontContent").textContent = card.word;
+
+            const backContent = `
+                <div class="definition"><strong>Meaning:</strong> ${card.meaning}</div>
+                <div class="root-breakdown"><strong>Root:</strong> ${card.root}</div>
+                <div class="chinese"><strong>Chinese:</strong> ${card.chinese}</div>
+                <div class="example"><strong>Example:</strong> ${card.example}</div>
+            `;
+            document.getElementById("backContent").innerHTML = backContent;
+
+            updateNavButtons();
+        }
+
+        function flipCard() {
+            if (!answersOnly) {
+                document.getElementById("mainCard").classList.toggle("flipped");
+                isFlipped = !isFlipped;
+            }
+        }
+
+        function nextCard() {
+            if (currentIndex < flashcards.length - 1) {
+                currentIndex++;
+                displayCard();
+            }
+        }
+
+        function previousCard() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                displayCard();
+            }
+        }
+
+        function shuffleCards() {
+            for (let i = flashcards.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [flashcards[i], flashcards[j]] = [flashcards[j], flashcards[i]];
+            }
+            currentIndex = 0;
+            isFlipped = false;
+            displayCard();
+        }
+
+        function resetCards() {
+            currentIndex = 0;
+            isFlipped = false;
+            answersOnly = false;
+            document.getElementById("mainCard").classList.remove("flipped");
+            flashcards.sort((a, b) => a.word.localeCompare(b.word));
+            displayCard();
+        }
+
+        function toggleAnswersOnly() {
+            answersOnly = !answersOnly;
+            displayCard();
+        }
+
+        function updateNavButtons() {
+            document.getElementById("prevBtn").disabled = currentIndex === 0;
+            document.getElementById("nextBtn").disabled = currentIndex === flashcards.length - 1;
+        }
+
+        // Initialize
+        displayCard();
+    </script>
+</body>
+</html>
