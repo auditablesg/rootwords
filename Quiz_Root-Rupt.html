@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 6A: Root 'rupt' - Complete Quiz</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e67e22 0%, #d35400 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            color: #e67e22;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .header-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .header-info label {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header-info label span {
+            font-weight: bold;
+            color: #e67e22;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        .header-info input {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .word-bank {
+            background: #fff3e0;
+            border: 2px solid #e67e22;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .word-bank strong {
+            color: #e67e22;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .word-bank p {
+            color: #333;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            background: linear-gradient(135deg, #e67e22 0%, #d35400 100%);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .question {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #f9f9f9;
+            border-left: 4px solid #e67e22;
+            border-radius: 8px;
+        }
+
+        .question-text {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .option:hover {
+            background: #f0f0f0;
+            border-color: #e67e22;
+        }
+
+        .option input[type="radio"] {
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+        .option label {
+            margin: 0;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .text-input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 14px;
+            resize: vertical;
+            min-height: 60px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #e67e22 0%, #d35400 100%);
+            color: white;
+            flex: 1;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(230, 126, 34, 0.4);
+        }
+
+        .btn-reset {
+            background: #e0e0e0;
+            color: #333;
+        }
+
+        .btn-reset:hover {
+            background: #d0d0d0;
+        }
+
+        .results {
+            display: none;
+            margin-top: 30px;
+            padding: 30px;
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+            border: 2px solid #e67e22;
+            border-radius: 10px;
+        }
+
+        .results.show {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .results h2 {
+            color: #e67e22;
+            margin-bottom: 15px;
+            font-size: 24px;
+            text-align: center;
+        }
+
+        .score-display {
+            font-size: 60px;
+            font-weight: bold;
+            color: #e67e22;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .score-percent {
+            font-size: 24px;
+            color: #666;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .feedback {
+            font-size: 16px;
+            color: #333;
+            line-height: 1.8;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .feedback p {
+            margin-bottom: 10px;
+        }
+
+        .answer-key {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+            border: 1px solid #ddd;
+        }
+
+        .answer-key h3 {
+            color: #e67e22;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #e67e22;
+            padding-bottom: 10px;
+        }
+
+        .answer-item {
+            margin-bottom: 15px;
+            padding: 12px;
+            background: #f9f9f9;
+            border-radius: 6px;
+            border-left: 4px solid #e67e22;
+        }
+
+        .answer-item.correct {
+            background: #e8f5e9;
+            border-left-color: #27ae60;
+        }
+
+        .answer-item.incorrect {
+            background: #ffebee;
+            border-left-color: #e74c3c;
+        }
+
+        .answer-item .question-num {
+            font-weight: bold;
+            color: #e67e22;
+            margin-bottom: 5px;
+        }
+
+        .answer-item .correct-label {
+            display: inline-block;
+            background: #27ae60;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            margin-left: 10px;
+        }
+
+        .answer-item .incorrect-label {
+            display: inline-block;
+            background: #e74c3c;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            margin-left: 10px;
+        }
+
+        .student-answer {
+            margin-top: 5px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .correct-answer {
+            margin-top: 5px;
+            color: #27ae60;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .passage {
+            background: #f5f5f5;
+            padding: 20px;
+            border-left: 4px solid #e67e22;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-style: italic;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+
+            .header-info {
+                grid-template-columns: 1fr;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+
+            h1 {
+                font-size: 22px;
+            }
+
+            .answer-key {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📝 Lesson 6A: Root 'rupt' (Break/Burst) - Complete Quiz</h1>
+        <p class="subtitle">Latin: break, burst, rupture</p>
+
+        <form id="quizForm">
+            <div class="header-info">
+                <label>
+                    <span>📛 Name:</span>
+                    <input type="text" id="studentName" placeholder="Enter your name">
+                </label>
+                <label>
+                    <span>📅 Date:</span>
+                    <input type="date" id="studentDate">
+                </label>
+            </div>
+
+            <!-- SECTION A: Fill in the Blank -->
+            <div class="section">
+                <div class="word-bank">
+                    <strong>Word Bank for Section A:</strong>
+                    <p>abrupt, bankrupt, bankruptcy, corrupt, corruption, disrupt, disruption, disruptive, erupt, eruption, interrupt, interruption</p>
+                </div>
+
+                <div class="section-title">SECTION A: Fill in the Blank (12 points)</div>
+
+                <div class="question">
+                    <div class="question-text">1. The bus came to an __________ stop when a stray dog ran across the road.</div>
+                    <input type="text" class="text-input" name="q1">
+                </div>
+
+                <div class="question">
+                    <div class="question-text">2. After losing his business, the owner went __________ and had to sell his assets to pay creditors.</div>
+                    <input type="text" class="text-input" name="q2">
+                </div>
+
+                <div class="question">
+                    <div class="question-text">3. The company filed for __________ after losing millions of dollars in failed investments.</div>
+                    <input type="text" class="text-input" name="q3">
+                </div>
+
+                <div class="question">
+                    <div class="question-text">4. Investigations revealed that several government officials were __________ and had accepted bribes.</div>
+                    <input type="text" class="text-input" name="q4">
+                </div>
+
+                <div class="question">
+                    <div class="question-text">5. The country's economy suffered due to widespread __________ in both government and business sectors.</div>
+                    <input type="text" class="text-input" name="q5">
+                </div>
+
+                <div class="question">
+                    <div class="question-text">6. An unexpected power outage __________ the online exam and frustrated many students.</div>
+                    <input type="text" class="text-input" name="q6">
+                </div>
+
+                <div class="question">
+                    <div class="question-text">7. The construction near the school caused significant __________ to classes throughout the semester.</div>
+                    <input type="text" class="text-input" name="q7">
+                </div>
+
+                <div class="question">
+                    <div class="question-text">8. The student's __________ behavior in class made it difficult for others to focus on the lesson.</div>
+                    <input type="text" class="text-input" name="q8">
+                </div>
+
+                <div class="question">
+                    <div class="question-text">9. When Mount Vesuvius __________ in 79 AD, it destroyed the cities of Pompeii and Herculaneum.</div>
+                    <input type="text" class="text-input" name="q9">
+                </div>
+
+                <div class="question">
+                    <div class="question-text">10. The volcanic __________ forced thousands of residents to evacuate their homes to safety.</div>
+                    <input type="text" class="text-input" name="q10">
+                </div>
+
+                <div class="question">
+                    <div class="question-text">11. It is considered rude to __________ someone while they are speaking in the middle of their sentence.</div>
+                    <input type="text" class="text-input" name="q11">
+                </div>
+
+                <div class="question">
+                    <div class="question-text">12. The meeting suffered several __________ due to technical problems with the video conferencing system.</div>
+                    <input type="text" class="text-input" name="q12">
+                </div>
+            </div>
+
+            <!-- SECTION B: Prefix & Suffix Transformations -->
+            <div class="section">
+                <div class="section-title">SECTION B: Prefix & Suffix Transformations (5 points)</div>
+
+                <div class="question">
+                    <div class="question-text">13. ( dis- + rupt ) To interrupt or prevent an activity from continuing as usual: __________</div>
+                    <input type="text" class="text-input" name="q13">
+                </div>
+
+                <div class="question">
+                    <div class="question-text">14. ( com- + rupt + -ion ) Dishonest or illegal behaviour by people in positions of power: __________</div>
+                    <input type="text" class="text-input" name="q14">
+                </div>
+
+                <div class="question">
+                    <div class="question-text">15. ( e- + rupt ) To burst out suddenly: __________</div>
+                    <input type="text" class="text-input" name="q15">
+                </div>
+
+                <div class="question">
+                    <div class="question-text">16. ( inter- + rupt ) To stop someone from speaking for a short time: __________</div>
+                    <input type="text" class="text-input" name="q16">
+                </div>
+
+                <div class="question">
+                    <div class="question-text">17. ( dis- + rupt + -ive ) Causing trouble and stopping something from continuing normally: __________</div>
+                    <input type="text" class="text-input" name="q17">
+                </div>
+            </div>
+
+            <!-- SECTION C: Dialogue & Text Comprehension -->
+            <div class="section">
+                <div class="section-title">SECTION C: Dialogue & Text Comprehension (13 points)</div>
+
+                <p style="margin-bottom: 20px; font-weight: bold;">Read the following dialogue and answer the questions.</p>
+
+                <div class="passage">
+                    <strong>Maria is talking to her friend Alex about recent news events.</strong><br><br>
+                    <strong>Maria:</strong> Did you hear about the government scandal? Several officials were exposed as __________(18) for accepting bribes. This __________(19) has damaged public trust significantly.<br><br>
+                    <strong>Alex:</strong> Yes, it's shocking. And just last week, the volcano __________(20) unexpectedly. The __________(21) destroyed several villages nearby. It was such an __________(22) event—no one expected it!<br><br>
+                    <strong>Maria:</strong> That's terrible. Speaking of unexpected events, our online class was __________(23) by the internet connection failure yesterday. The __________(24) lasted about twenty minutes, and we couldn't continue the lesson.<br><br>
+                    <strong>Alex:</strong> I hate when my concentration gets disrupted like that. It's so __________(25) to try to focus after an interruption.
+                </div>
+
+                <div class="question">
+                    <div class="question-text">26. What word does Maria use to describe the officials who accepted bribes?</div>
+                    <input type="text" class="text-input" name="q26">
+                </div>
+
+                <div class="question">
+                    <div class="question-text">27. What two natural events does Alex mention in his response?</div>
+                    <input type="text" class="text-input" name="q27">
+                </div>
+
+                <div class="question">
+                    <div class="question-text">28. How long did the internet connection problem last according to the dialogue?</div>
+                    <input type="text" class="text-input" name="q28">
+                </div>
+
+                <div class="question">
+                    <div class="question-text">29. What is the main topic of Maria and Alex's conversation?</div>
+                    <input type="text" class="text-input" name="q29">
+                </div>
+            </div>
+
+            <!-- SECTION D: Multiple Choice -->
+            <div class="section">
+                <div class="section-title">SECTION D: Multiple Choice (Bonus - 10 points)</div>
+
+                <div class="question">
+                    <div class="question-text">30. What does the Latin root "rupt" mean?</div>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q30" value="a"><label>Move quickly</label></div>
+                        <div class="option"><input type="radio" name="q30" value="b"><label>Break, burst, rupture</label></div>
+                        <div class="option"><input type="radio" name="q30" value="c"><label>Place or location</label></div>
+                        <div class="option"><input type="radio" name="q30" value="d"><label>Make a sound</label></div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">31. Which word means "unable to pay debts owed"?</div>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q31" value="a"><label>Disrupt</label></div>
+                        <div class="option"><input type="radio" name="q31" value="b"><label>Bankrupt</label></div>
+                        <div class="option"><input type="radio" name="q31" value="c"><label>Corrupt</label></div>
+                        <div class="option"><input type="radio" name="q31" value="d"><label>Interrupt</label></div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">32. What prefix in "disrupt" means "apart" or "away"?</div>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q32" value="a"><label>dis-</label></div>
+                        <div class="option"><input type="radio" name="q32" value="b"><label>de-</label></div>
+                        <div class="option"><input type="radio" name="q32" value="c"><label>un-</label></div>
+                        <div class="option"><input type="radio" name="q32" value="d"><label>re-</label></div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">33. Which of the following is NOT related to the root "rupt"?</div>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q33" value="a"><label>Eruption</label></div>
+                        <div class="option"><input type="radio" name="q33" value="b"><label>Transport</label></div>
+                        <div class="option"><input type="radio" name="q33" value="c"><label>Interrupt</label></div>
+                        <div class="option"><input type="radio" name="q33" value="d"><label>Corrupt</label></div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">34. What does "disruptive" mean?</div>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q34" value="a"><label>Very small and broken</label></div>
+                        <div class="option"><input type="radio" name="q34" value="b"><label>Causing trouble and stopping something from continuing normally</label></div>
+                        <div class="option"><input type="radio" name="q34" value="c"><label>Unable to understand</label></div>
+                        <div class="option"><input type="radio" name="q34" value="d"><label>Breaking apart into pieces</label></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button type="button" class="btn-submit" onclick="submitQuiz()">Submit Quiz</button>
+                <button type="reset" class="btn-reset" onclick="resetForm()">Reset</button>
+            </div>
+        </form>
+
+        <div class="results" id="results">
+            <h2>Quiz Results</h2>
+            <div class="score-display" id="scoreDisplay">0/30</div>
+            <div class="score-percent" id="scorePercent">0%</div>
+            <div class="feedback" id="feedback"></div>
+
+            <div class="answer-key" id="answerKey">
+                <h3>Answer Key</h3>
+                <div id="answersList"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const correctAnswers = {
+            q1: 'abrupt',
+            q2: 'bankrupt',
+            q3: 'bankruptcy',
+            q4: 'corrupt',
+            q5: 'corruption',
+            q6: 'disrupt',
+            q7: 'disruption',
+            q8: 'disruptive',
+            q9: 'erupt',
+            q10: 'eruption',
+            q11: 'interrupt',
+            q12: 'interruption',
+            q13: 'disrupt',
+            q14: 'corruption',
+            q15: 'erupt',
+            q16: 'interrupt',
+            q17: 'disruptive',
+            q18: 'corrupt',
+            q19: 'corruption',
+            q20: 'erupted',
+            q21: 'eruption',
+            q22: 'abrupt',
+            q23: 'disrupted',
+            q24: 'disruption',
+            q25: 'disruptive',
+            q26: 'corrupt',
+            q27: 'volcano eruption and government scandal (or similar)',
+            q28: 'twenty minutes',
+            q29: 'recent news events (government corruption, volcanic eruption, internet disruption)',
+            q30: 'b',
+            q31: 'b',
+            q32: 'a',
+            q33: 'b',
+            q34: 'b'
+        };
+
+        function submitQuiz() {
+            const form = document.getElementById('quizForm');
+            const formData = new FormData(form);
+
+            let score = 0;
+            let totalQuestions = 29; // 25 fill-in + 4 comprehension questions
+            const answers = [];
+
+            // Check text answers (case-insensitive)
+            for (let i = 1; i <= 12; i++) {
+                const answer = (formData.get(`q${i}`) || '').trim().toLowerCase();
+                const correct = correctAnswers[`q${i}`].toLowerCase();
+                const isCorrect = answer === correct;
+                if (isCorrect) score++;
+                answers.push({num: i, answer: answer, correct: correct, isCorrect: isCorrect, type: 'text'});
+            }
+
+            // Check prefix/suffix answers
+            for (let i = 13; i <= 17; i++) {
+                const answer = (formData.get(`q${i}`) || '').trim().toLowerCase();
+                const correct = correctAnswers[`q${i}`].toLowerCase();
+                const isCorrect = answer === correct;
+                if (isCorrect) score++;
+                answers.push({num: i, answer: answer, correct: correct, isCorrect: isCorrect, type: 'text'});
+            }
+
+            // Check dialogue answers
+            for (let i = 18; i <= 25; i++) {
+                const answer = (formData.get(`q${i}`) || '').trim().toLowerCase();
+                const correct = correctAnswers[`q${i}`].toLowerCase();
+                const isCorrect = answer === correct;
+                if (isCorrect) score++;
+                answers.push({num: i, answer: answer, correct: correct, isCorrect: isCorrect, type: 'text'});
+            }
+
+            // Check comprehension answers (more flexible matching)
+            const q26 = (formData.get('q26') || '').trim().toLowerCase();
+            const isCorrect26 = q26.includes('corrupt');
+            if (isCorrect26) score++;
+            answers.push({num: 26, answer: q26, correct: 'corrupt', isCorrect: isCorrect26, type: 'text'});
+
+            const q27 = (formData.get('q27') || '').trim().toLowerCase();
+            const isCorrect27 = q27.includes('volcano') && q27.includes('erupt');
+            if (isCorrect27) score++;
+            answers.push({num: 27, answer: q27, correct: 'volcano eruption and government scandal', isCorrect: isCorrect27, type: 'text'});
+
+            const q28 = (formData.get('q28') || '').trim().toLowerCase();
+            const isCorrect28 = q28.includes('twenty') || q28.includes('20');
+            if (isCorrect28) score++;
+            answers.push({num: 28, answer: q28, correct: 'twenty minutes', isCorrect: isCorrect28, type: 'text'});
+
+            const q29 = (formData.get('q29') || '').trim().toLowerCase();
+            const isCorrect29 = (q29.includes('corruption') || q29.includes('scandal')) && (q29.includes('volcano') || q29.includes('erupt') || q29.includes('natural'));
+            if (isCorrect29) score++;
+            answers.push({num: 29, answer: q29, correct: 'government corruption, volcanic eruption, internet disruption', isCorrect: isCorrect29, type: 'text'});
+
+            // Check multiple choice answers
+            for (let i = 30; i <= 34; i++) {
+                const answer = formData.get(`q${i}`);
+                const correct = correctAnswers[`q${i}`];
+                const isCorrect = answer === correct;
+                if (isCorrect) score += (i <= 32 ? 2 : 2); // Different point values
+                answers.push({num: i, answer: answer, correct: correct, isCorrect: isCorrect, type: 'radio'});
+            }
+
+            // Update score (Section A: 12, B: 5, C: 8, D: 10 bonus)
+            const maxScore = 30;
+            displayResults(score, maxScore, answers);
+        }
+
+        function displayResults(score, maxScore, answers) {
+            const percent = Math.round((score / maxScore) * 100);
+
+            document.getElementById('scoreDisplay').textContent = `${score}/${maxScore}`;
+            document.getElementById('scorePercent').textContent = `${percent}%`;
+
+            let feedback = '';
+            if (percent >= 90) feedback = 'Excellent work! You have a strong understanding of the root "rupt"!';
+            else if (percent >= 80) feedback = 'Great job! You understand most of the vocabulary and concepts.';
+            else if (percent >= 70) feedback = 'Good effort! Review the words you missed to improve further.';
+            else if (percent >= 60) feedback = 'You have some understanding. Practice the vocabulary and study the prefixes.';
+            else feedback = 'Keep studying! Review the root word and all vocabulary words carefully.';
+
+            document.getElementById('feedback').textContent = feedback;
+
+            // Display answer key
+            const answersList = document.getElementById('answersList');
+            answersList.innerHTML = '';
+
+            answers.forEach(answer => {
+                const div = document.createElement('div');
+                div.className = `answer-item ${answer.isCorrect ? 'correct' : 'incorrect'}`;
+
+                if (answer.isCorrect) {
+                    div.innerHTML = `
+                        <div class="question-num">Question ${answer.num}</div>
+                        <div>Your answer: <strong>${answer.answer || '(blank)'}</strong>
+                        <span class="correct-label">CORRECT</span></div>
+                    `;
+                } else {
+                    div.innerHTML = `
+                        <div class="question-num">Question ${answer.num}</div>
+                        <div class="student-answer">Your answer: <strong>${answer.answer || '(blank)'}</strong></div>
+                        <div class="correct-answer">Correct answer: <strong>${answer.correct}</strong></div>
+                        <span class="incorrect-label">INCORRECT</span>
+                    `;
+                }
+
+                answersList.appendChild(div);
+            });
+
+            document.getElementById('results').classList.add('show');
+            window.scrollTo(0, 0);
+        }
+
+        function resetForm() {
+            document.getElementById('quizForm').reset();
+            document.getElementById('results').classList.remove('show');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 6A: Root 'rupt' - Flashcards</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e67e22 0%, #d35400 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            background-color: white;
+            color: #e67e22;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        button:hover {
+            background-color: #f0f0f0;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .card {
+            perspective: 1000px;
+            margin-bottom: 20px;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 350px;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+
+        .card.flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-front {
+            background: linear-gradient(135deg, #e67e22 0%, #d35400 100%);
+            color: white;
+        }
+
+        .card-back {
+            background: white;
+            color: #333;
+            transform: rotateY(180deg);
+        }
+
+        .card-front h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .card-front .hint {
+            font-size: 12px;
+            opacity: 0.8;
+            margin-top: 20px;
+        }
+
+        .card-back .word {
+            font-size: 24px;
+            font-weight: bold;
+            color: #e67e22;
+            margin-bottom: 15px;
+        }
+
+        .card-back .definition {
+            font-size: 16px;
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+
+        .card-back .root {
+            font-size: 13px;
+            background: #f0f0f0;
+            padding: 8px 12px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            color: #666;
+        }
+
+        .card-back .chinese {
+            font-size: 13px;
+            color: #d35400;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .card-back .example {
+            font-size: 12px;
+            color: #666;
+            font-style: italic;
+            line-height: 1.5;
+            margin-top: 10px;
+        }
+
+        .progress {
+            text-align: center;
+            color: white;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .nav-button {
+            flex: 1;
+            padding: 12px 20px;
+            background-color: white;
+            color: #e67e22;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .nav-button:hover {
+            background-color: #f0f0f0;
+        }
+
+        .nav-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .root-summary {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 30px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .root-summary h3 {
+            color: #e67e22;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .root-summary p {
+            color: #666;
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        .root-summary strong {
+            color: #333;
+        }
+
+        @media (max-width: 600px) {
+            .card-front h2 {
+                font-size: 28px;
+            }
+
+            .card-back {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .controls {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📚 Lesson 6A: Root 'rupt'</h1>
+        <p class="subtitle">Latin: break, burst, rupture</p>
+
+        <div class="controls">
+            <button onclick="shuffleCards()">🔀 Shuffle</button>
+            <button onclick="resetProgress()">🔄 Reset</button>
+            <button onclick="toggleAnswersOnly()">👁️ Answers Only</button>
+        </div>
+
+        <div class="progress">
+            <span id="cardCount">Card 1</span> of <span id="totalCards">12</span>
+        </div>
+
+        <div id="cardContainer">
+            <!-- Cards will be inserted here -->
+        </div>
+
+        <div class="navigation">
+            <button class="nav-button" id="prevBtn" onclick="previousCard()">← Previous</button>
+            <button class="nav-button" id="nextBtn" onclick="nextCard()">Next →</button>
+        </div>
+
+        <div class="root-summary">
+            <h3>🔑 Root Summary</h3>
+            <p><strong>Latin Root:</strong> rupt = break, burst, rupture</p>
+            <p><strong>Key Prefixes:</strong> ab-, dis-, e-, inter-, com-</p>
+            <p><strong>Key Suffixes:</strong> -ion, -ive, -cy</p>
+            <p><strong>Memory Tip:</strong> Think of "rupt" as breaking or bursting - from abrupt interruptions to volcanic eruptions, corrupt practices to disruptive behavior. When something is disrupted, something is broken in the flow. When a volcano erupts, it bursts forth.</p>
+        </div>
+    </div>
+
+    <script>
+        const flashcards = [
+            {
+                word: "ABRUPT",
+                definition: "Sudden and unexpected; brief to the point of seeming rude",
+                root: "ab- (away from) + rupt (break, burst)",
+                chinese: "突然的/唐突的 (tūrán de/tángtū de)",
+                example: "The bus came to an abrupt stop when a stray dog ran across the road."
+            },
+            {
+                word: "BANKRUPT",
+                definition: "Unable to pay debts owed; financially ruined",
+                root: "bank (bench/money counter) + rupt (break, burst)",
+                chinese: "破产的 (pòchǎn de)",
+                example: "After losing his business, the owner went bankrupt and had to sell assets."
+            },
+            {
+                word: "BANKRUPTCY",
+                definition: "The legal state of being unable to pay one's debts",
+                root: "bank + rupt (break) + -cy (state/condition)",
+                chinese: "破产/破产状态 (pòchǎn/pòchǎn zhuàngtài)",
+                example: "The company filed for bankruptcy after losing millions in failed investments."
+            },
+            {
+                word: "CORRUPT",
+                definition: "Dishonest; willing to act illegally for money or personal gain",
+                root: "com- (together) + rupt (break, burst)",
+                chinese: "腐败的/使腐败 (fǔbài de/shǐ fǔbài)",
+                example: "Investigations revealed that several government officials were corrupt."
+            },
+            {
+                word: "CORRUPTION",
+                definition: "Dishonest or illegal behaviour by people in positions of power",
+                root: "com- (together) + rupt (break) + -ion (act/state)",
+                chinese: "腐败/贪污 (fǔbài/tānwū)",
+                example: "The country's economy suffered due to widespread corruption."
+            },
+            {
+                word: "DISRUPT",
+                definition: "To interrupt or prevent an activity from continuing as usual",
+                root: "dis- (apart/away) + rupt (break, burst)",
+                chinese: "中断/打扰 (zhòngduàn/dǎrǎo)",
+                example: "An unexpected power outage disrupted the online exam."
+            },
+            {
+                word: "DISRUPTION",
+                definition: "A disturbance or problem that interrupts an event or process",
+                root: "dis- (apart) + rupt (break) + -ion (state)",
+                chinese: "中断/干扰 (zhòngduàn/gānrǎo)",
+                example: "The construction near the school caused significant disruption."
+            },
+            {
+                word: "DISRUPTIVE",
+                definition: "Causing trouble and stopping something from continuing normally",
+                root: "dis- (apart) + rupt (break) + -ive (tending to)",
+                chinese: "破坏性的/令人不安的 (pòhuàixìng de/lìngrén búān de)",
+                example: "The student's disruptive behavior made it difficult for others to focus."
+            },
+            {
+                word: "ERUPT",
+                definition: "To burst out suddenly (such as a volcano, fighting, or shouting)",
+                root: "e- (out) + rupt (break, burst)",
+                chinese: "爆发/喷发 (bàofā/pēnfā)",
+                example: "When Mount Vesuvius erupted in 79 AD, it destroyed Pompeii."
+            },
+            {
+                word: "ERUPTION",
+                definition: "A sudden, violent burst of lava and ash, or of strong feeling",
+                root: "e- (out) + rupt (break) + -ion (act/state)",
+                chinese: "爆发/喷发 (bàofā/pēnfā)",
+                example: "The volcanic eruption forced thousands of residents to evacuate."
+            },
+            {
+                word: "INTERRUPT",
+                definition: "To stop someone from speaking or doing something for a short time",
+                root: "inter- (between) + rupt (break, burst)",
+                chinese: "打断/中断 (dǎduàn/zhòngduàn)",
+                example: "It is considered rude to interrupt someone while they are speaking."
+            },
+            {
+                word: "INTERRUPTION",
+                definition: "Something that briefly stops an activity or conversation",
+                root: "inter- (between) + rupt (break) + -ion (state)",
+                chinese: "打断/中断 (dǎduàn/zhòngduàn)",
+                example: "The meeting suffered several interruptions due to technical problems."
+            }
+        ];
+
+        let currentCard = 0;
+        let isFlipped = false;
+        let answersOnly = false;
+
+        function renderCard() {
+            const container = document.getElementById('cardContainer');
+            const card = flashcards[currentCard];
+
+            container.innerHTML = `
+                <div class="card ${isFlipped ? 'flipped' : ''}" onclick="flipCard()">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <h2>${card.word}</h2>
+                            <div class="hint">Click to reveal answer</div>
+                        </div>
+                        <div class="card-back">
+                            <div class="word">${card.word}</div>
+                            <div class="definition">${card.definition}</div>
+                            <div class="root">📌 ${card.root}</div>
+                            <div class="chinese">🇨🇳 ${card.chinese}</div>
+                            <div class="example">"${card.example}"</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            if (answersOnly) {
+                document.querySelector('.card').classList.add('flipped');
+                isFlipped = true;
+            }
+
+            updateProgress();
+            updateNavButtons();
+        }
+
+        function flipCard() {
+            const card = document.querySelector('.card');
+            card.classList.toggle('flipped');
+            isFlipped = !isFlipped;
+        }
+
+        function nextCard() {
+            if (currentCard < flashcards.length - 1) {
+                currentCard++;
+                isFlipped = false;
+                renderCard();
+            }
+        }
+
+        function previousCard() {
+            if (currentCard > 0) {
+                currentCard--;
+                isFlipped = false;
+                renderCard();
+            }
+        }
+
+        function updateProgress() {
+            document.getElementById('cardCount').textContent = currentCard + 1;
+            document.getElementById('totalCards').textContent = flashcards.length;
+        }
+
+        function updateNavButtons() {
+            document.getElementById('prevBtn').disabled = currentCard === 0;
+            document.getElementById('nextBtn').disabled = currentCard === flashcards.length - 1;
+        }
+
+        function shuffleCards() {
+            for (let i = flashcards.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [flashcards[i], flashcards[j]] = [flashcards[j], flashcards[i]];
+            }
+            currentCard = 0;
+            isFlipped = false;
+            renderCard();
+        }
+
+        function resetProgress() {
+            currentCard = 0;
+            isFlipped = false;
+            answersOnly = false;
+            renderCard();
+        }
+
+        function toggleAnswersOnly() {
+            answersOnly = !answersOnly;
+            renderCard();
+        }
+
+        // Initialize
+        renderCard();
+    </script>
+</body>
+</html>
