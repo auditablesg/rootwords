@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flashcards: Root STA/STAT (Stand/Firm)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #6c3483 0%, #5b2c6f 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            overflow: hidden;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #6c3483;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 16px;
+        }
+
+        .root-info {
+            background: linear-gradient(135deg, #6c348315 0%, #5b2c6f15 100%);
+            border-left: 4px solid #6c3483;
+            padding: 15px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+        }
+
+        .root-info strong {
+            color: #6c3483;
+            font-size: 18px;
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #6c3483 0%, #5b2c6f 100%);
+            color: white;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(108, 52, 131, 0.3);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+            border: 2px solid #6c3483;
+        }
+
+        .btn-secondary:hover {
+            background: #6c3483;
+            color: white;
+        }
+
+        .btn-special {
+            background: #f0e6ff;
+            color: #6c3483;
+            border: 2px solid #6c3483;
+        }
+
+        .btn-special:hover {
+            background: #6c3483;
+            color: white;
+        }
+
+        .progress {
+            text-align: center;
+            color: #6c3483;
+            font-weight: 600;
+            margin-bottom: 30px;
+            font-size: 18px;
+        }
+
+        .card-container {
+            perspective: 1000px;
+            margin-bottom: 30px;
+            height: 400px;
+            cursor: pointer;
+        }
+
+        .card {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+
+        .card.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .card-front {
+            background: linear-gradient(135deg, #6c3483 0%, #5b2c6f 100%);
+            color: white;
+            font-size: 48px;
+            font-weight: 700;
+        }
+
+        .card-back {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e6d9f0 100%);
+            color: #333;
+            transform: rotateY(180deg);
+            flex-direction: column;
+            justify-content: center;
+            gap: 15px;
+            overflow-y: auto;
+            font-size: 14px;
+        }
+
+        .definition {
+            font-size: 16px;
+            font-weight: 600;
+            color: #6c3483;
+            line-height: 1.6;
+        }
+
+        .root-breakdown {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 3px solid #6c3483;
+        }
+
+        .root-breakdown strong {
+            color: #6c3483;
+        }
+
+        .chinese {
+            font-size: 16px;
+            color: #5b2c6f;
+            font-weight: 600;
+        }
+
+        .example {
+            font-size: 13px;
+            color: #555;
+            font-style: italic;
+            line-height: 1.5;
+        }
+
+        .navigation {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .nav-button {
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .bottom-section {
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 2px solid #eee;
+        }
+
+        .root-summary {
+            background: linear-gradient(135deg, #6c348315 0%, #5b2c6f15 100%);
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #6c3483;
+        }
+
+        .root-summary h3 {
+            color: #6c3483;
+            margin-bottom: 10px;
+        }
+
+        .root-summary p {
+            color: #555;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .card-front {
+                font-size: 36px;
+            }
+
+            .card-container {
+                height: 300px;
+            }
+
+            .controls {
+                gap: 5px;
+            }
+
+            button {
+                padding: 8px 15px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Lesson 6C: Root STA/STAT</h1>
+            <p>Stand / Firm</p>
+        </div>
+
+        <div class="root-info">
+            <strong>Latin Root: sta/stat = stand, firm, stand up</strong>
+        </div>
+
+        <div class="controls">
+            <button class="btn-primary" onclick="shuffleCards()">Shuffle</button>
+            <button class="btn-secondary" onclick="resetCards()">Reset</button>
+            <button class="btn-special" onclick="toggleAnswersOnly()">Show Answers Only</button>
+        </div>
+
+        <div class="progress">
+            Card <span id="currentCard">1</span> of 12
+        </div>
+
+        <div class="card-container" onclick="flipCard()">
+            <div class="card" id="flashcard">
+                <div class="card-front card-face" id="front">
+                    <span id="frontContent">STATE</span>
+                </div>
+                <div class="card-back card-face" id="back">
+                    <div id="backContent"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="navigation">
+            <button class="btn-primary nav-button" onclick="prevCard()" id="prevBtn">← Previous</button>
+            <button class="btn-primary nav-button" onclick="nextCard()" id="nextBtn">Next →</button>
+        </div>
+
+        <div class="bottom-section">
+            <div class="root-summary">
+                <h3>Root Summary</h3>
+                <p><strong>Latin Root:</strong> sta/stat = stand, firm, stand up</p>
+                <p><strong>Key Prefixes:</strong> e- (out), ob- (against), con- (with), un- (not), in- (not)</p>
+                <p><strong>Key Suffixes:</strong> -ment (thing), -ion (place), -ary (characterized by), -ure (quality), -us (condition), -ble (able)</p>
+                <p><strong>Memory Tip:</strong> Think of "stand" and "firm" - all sta/stat words relate to standing, standing firm, or making something stand. Standing still means stationary. A firm position is a status. Making something stand firm is to establish it.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const cards = [
+            {
+                word: "STATE",
+                meaning: "To express clearly in speech or writing; a condition or nation",
+                root: "sta/stat (stand, firm)",
+                chinese: "陈述/状态/国家 (chénshù/zhuàngtài/guójiā)",
+                example: "Please state your full name and class clearly at the top of the examination paper."
+            },
+            {
+                word: "STATEMENT",
+                meaning: "Something clearly expressed in words or writing; an official report",
+                root: "state + -ment (a thing that results from)",
+                chinese: "声明/陈述 (shēngmíng/chénshù)",
+                example: "The company issued a statement to explain their new environmental policies."
+            },
+            {
+                word: "STATION",
+                meaning: "A place where trains or buses stop; a building for a public service",
+                root: "sta/stat (stand) + -ion (a place)",
+                chinese: "车站/岗位 (chēzhàn/gǎngwèi)",
+                example: "The train arrived at the central station fifteen minutes late."
+            },
+            {
+                word: "STATIONARY",
+                meaning: "Not moving; standing still in one place",
+                root: "stat (stand) + -ionary (characterized by)",
+                chinese: "静止的/固定的 (jìngzhǐ de/gùdìng de)",
+                example: "The stationary vehicles were parked along the street for the entire day."
+            },
+            {
+                word: "STATUE",
+                meaning: "A carved or cast figure of a person or animal",
+                root: "stat (stand, stand up) + -ue (thing)",
+                chinese: "雕像 (diāoxiàng)",
+                example: "The ancient statue stood in the museum's courtyard for over 500 years."
+            },
+            {
+                word: "STATUS",
+                meaning: "A person's social or professional rank; the current condition of something",
+                root: "stat (stand) + -us (a condition, state)",
+                chinese: "地位/状态 (dìwèi/zhuàngtài)",
+                example: "Her high status in the company allowed her to influence important decisions."
+            },
+            {
+                word: "STATURE",
+                meaning: "A person's natural height; importance and respect gained by ability",
+                root: "stat (stand) + -ure (a condition, quality)",
+                chinese: "身高/地位 (shēngāo/dìwèi)",
+                example: "The leader's moral stature inspired people to follow his example."
+            },
+            {
+                word: "ESTABLISH",
+                meaning: "To set up or start an organisation, system, or rule on a firm basis",
+                root: "e- (out) + sta/stat (stand, firm)",
+                chinese: "建立/确立 (jiànlì/quèlì)",
+                example: "The school was established in 1950 and has been serving the community for generations."
+            },
+            {
+                word: "ESTABLISHMENT",
+                meaning: "The act of setting something up; a business or public institution",
+                root: "establish + -ment (a thing that results from)",
+                chinese: "建立/机构 (jiànlì/jīgòu)",
+                example: "The establishment of the university required significant funding and planning."
+            },
+            {
+                word: "OBSTACLE",
+                meaning: "Something that stands in the way and blocks progress",
+                root: "ob- (against) + sta (stand)",
+                chinese: "障碍/困难 (zhàng'ài/kùnnan)",
+                example: "Lack of funding was the main obstacle to completing the construction project."
+            },
+            {
+                word: "CONSTANT",
+                meaning: "Happening all the time; staying the same without changing",
+                root: "con- (with, together) + stat (stand, firm)",
+                chinese: "恒定的/持续的 (héngdìng de/chíxù de)",
+                example: "The constant noise from the highway made it difficult to sleep at night."
+            },
+            {
+                word: "UNSTABLE",
+                meaning: "Not firm, steady, or balanced; likely to change or fall suddenly",
+                root: "un- (not) + sta (stand, firm) + -ble (able)",
+                chinese: "不稳定的 (búwěndìng de)",
+                example: "The mental health situation in the region was unstable and required immediate intervention."
+            }
+        ];
+
+        let currentIndex = 0;
+        let isFlipped = false;
+        let answersOnly = false;
+
+        function displayCard(index) {
+            const card = cards[index];
+            const frontContent = document.getElementById('frontContent');
+            const backContent = document.getElementById('backContent');
+
+            frontContent.textContent = card.word;
+
+            backContent.innerHTML = `
+                <div class="definition">${card.meaning}</div>
+                <div class="root-breakdown"><strong>Root:</strong> ${card.root}</div>
+                <div class="chinese">${card.chinese}</div>
+                <div class="example">${card.example}</div>
+            `;
+
+            document.getElementById('currentCard').textContent = index + 1;
+
+            const flashcard = document.getElementById('flashcard');
+            flashcard.classList.remove('flipped');
+            isFlipped = false;
+
+            updateNavigation();
+        }
+
+        function flipCard() {
+            if (!answersOnly) {
+                const flashcard = document.getElementById('flashcard');
+                flashcard.classList.toggle('flipped');
+                isFlipped = !isFlipped;
+            }
+        }
+
+        function nextCard() {
+            currentIndex = (currentIndex + 1) % cards.length;
+            displayCard(currentIndex);
+        }
+
+        function prevCard() {
+            currentIndex = (currentIndex - 1 + cards.length) % cards.length;
+            displayCard(currentIndex);
+        }
+
+        function shuffleCards() {
+            for (let i = cards.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [cards[i], cards[j]] = [cards[j], cards[i]];
+            }
+            currentIndex = 0;
+            displayCard(currentIndex);
+        }
+
+        function resetCards() {
+            currentIndex = 0;
+            displayCard(currentIndex);
+        }
+
+        function toggleAnswersOnly() {
+            answersOnly = !answersOnly;
+            const flashcard = document.getElementById('flashcard');
+            if (answersOnly) {
+                flashcard.classList.add('flipped');
+            } else {
+                flashcard.classList.remove('flipped');
+            }
+        }
+
+        function updateNavigation() {
+            document.getElementById('prevBtn').disabled = false;
+            document.getElementById('nextBtn').disabled = false;
+        }
+
+        // Initialize
+        displayCard(0);
+    </script>
+</body>
+</html>
