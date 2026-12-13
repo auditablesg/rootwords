@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 7B: Root 'voc/vok' - Complete Quiz</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e74c3c 0%, #e55039 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            color: #e74c3c;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .header-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .header-info label {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header-info label span {
+            font-weight: bold;
+            color: #e74c3c;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        .header-info input {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .instructions {
+            background: #f0f7ff;
+            border: 2px solid #e74c3c;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .word-bank {
+            background: #ffe8e3;
+            border: 2px solid #e74c3c;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .word-bank strong {
+            color: #e74c3c;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .word-bank p {
+            color: #333;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            background: linear-gradient(135deg, #e74c3c 0%, #e55039 100%);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .question {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #f9f9f9;
+            border-left: 4px solid #e74c3c;
+            border-radius: 8px;
+        }
+
+        .question-number {
+            color: #e74c3c;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .question-text {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .text-input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 14px;
+            resize: vertical;
+            min-height: 50px;
+        }
+
+        .dialogue-box {
+            background: #f0f0f0;
+            border-left: 4px solid #e74c3c;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 8px;
+            line-height: 1.8;
+        }
+
+        .dialogue-line {
+            margin-bottom: 12px;
+        }
+
+        .dialogue-speaker {
+            font-weight: bold;
+            color: #e74c3c;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #e74c3c 0%, #e55039 100%);
+            color: white;
+            flex: 1;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(231, 76, 60, 0.4);
+        }
+
+        .btn-reset {
+            background: #e0e0e0;
+            color: #333;
+        }
+
+        .btn-reset:hover {
+            background: #d0d0d0;
+        }
+
+        .results {
+            display: none;
+            margin-top: 30px;
+            padding: 30px;
+            background: #f9f9f9;
+            border-radius: 10px;
+            border: 2px solid #e74c3c;
+        }
+
+        .results.show {
+            display: block;
+        }
+
+        .score-box {
+            background: linear-gradient(135deg, #e74c3c 0%, #e55039 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .score-box h2 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .score-box p {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .answer-key {
+            margin-top: 20px;
+        }
+
+        .answer-item {
+            margin-bottom: 15px;
+            padding: 15px;
+            background: white;
+            border-left: 4px solid #e74c3c;
+            border-radius: 8px;
+        }
+
+        .answer-item .question-num {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+
+        .answer-item .user-answer {
+            color: #666;
+            margin: 5px 0;
+        }
+
+        .answer-item .correct-answer {
+            color: #27ae60;
+            margin: 5px 0;
+        }
+
+        .correct {
+            border-left-color: #27ae60;
+        }
+
+        .incorrect {
+            border-left-color: #e74c3c;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Lesson 7B: Root 'voc/vok' (Call/Voice) - Complete Quiz</h1>
+        <p class="subtitle">Instructions: Answer all questions to the best of your ability.</p>
+
+        <form id="quizForm">
+            <!-- Header Info -->
+            <div class="header-info">
+                <label>
+                    <span>Name:</span>
+                    <input type="text" id="studentName">
+                </label>
+                <label>
+                    <span>Date:</span>
+                    <input type="text" id="studentDate">
+                </label>
+            </div>
+
+            <!-- PART 1 -->
+            <div class="section">
+                <div class="section-title">PART 1: FILL IN THE BLANK (12 points)</div>
+
+                <div class="word-bank">
+                    <strong>Word Bank:</strong>
+                    <p>vocal, vocabulary, vocation, vocational, advocate, advocacy, evoke, invoke, revoke, provoke, provocation, provocative</p>
+                </div>
+
+                <div class="question">
+                    <div class="question-number">1.</div>
+                    <div class="question-text">The singer's _________________ performance moved the entire audience to tears.</div>
+                    <input type="text" class="text-input" id="q1" placeholder="Your answer">
+                </div>
+
+                <div class="question">
+                    <div class="question-number">2.</div>
+                    <div class="question-text">His extensive _________________ in multiple languages made him an excellent translator.</div>
+                    <input type="text" class="text-input" id="q2" placeholder="Your answer">
+                </div>
+
+                <div class="question">
+                    <div class="question-number">3.</div>
+                    <div class="question-text">She discovered her true _________________ was helping people overcome their fears.</div>
+                    <input type="text" class="text-input" id="q3" placeholder="Your answer">
+                </div>
+
+                <div class="question">
+                    <div class="question-number">4.</div>
+                    <div class="question-text">The _________________ school offers hands-on training in construction and engineering.</div>
+                    <input type="text" class="text-input" id="q4" placeholder="Your answer">
+                </div>
+
+                <div class="question">
+                    <div class="question-number">5.</div>
+                    <div class="question-text">Many celebrities _________________ environmental protection and donate to conservation groups.</div>
+                    <input type="text" class="text-input" id="q5" placeholder="Your answer">
+                </div>
+
+                <div class="question">
+                    <div class="question-number">6.</div>
+                    <div class="question-text">The human rights organization's _________________ has resulted in important legal changes.</div>
+                    <input type="text" class="text-input" id="q6" placeholder="Your answer">
+                </div>
+
+                <div class="question">
+                    <div class="question-number">7.</div>
+                    <div class="question-text">The old music box _________________ memories of childhood holidays and family gatherings.</div>
+                    <input type="text" class="text-input" id="q7" placeholder="Your answer">
+                </div>
+
+                <div class="question">
+                    <div class="question-number">8.</div>
+                    <div class="question-text">The defendant's lawyer will _________________ the constitutional protection against self-incrimination.</div>
+                    <input type="text" class="text-input" id="q8" placeholder="Your answer">
+                </div>
+
+                <div class="question">
+                    <div class="question-number">9.</div>
+                    <div class="question-text">The court decided to _________________ his professional license due to ethical violations.</div>
+                    <input type="text" class="text-input" id="q9" placeholder="Your answer">
+                </div>
+
+                <div class="question">
+                    <div class="question-number">10.</div>
+                    <div class="question-text">Her _________________ remarks in the debate sparked widespread discussion and controversy.</div>
+                    <input type="text" class="text-input" id="q10" placeholder="Your answer">
+                </div>
+
+                <div class="question">
+                    <div class="question-number">11.</div>
+                    <div class="question-text">He threw the first punch, but she claimed it was self-defense and not _________________.</div>
+                    <input type="text" class="text-input" id="q11" placeholder="Your answer">
+                </div>
+
+                <div class="question">
+                    <div class="question-number">12.</div>
+                    <div class="question-text">Don't _________________ his anger by making fun of his appearance.</div>
+                    <input type="text" class="text-input" id="q12" placeholder="Your answer">
+                </div>
+            </div>
+
+            <!-- PART 2 -->
+            <div class="section">
+                <div class="section-title">PART 2: PREFIX & SUFFIX TRANSFORMATIONS (5 points)</div>
+
+                <div class="question">
+                    <div class="question-number">13.</div>
+                    <div class="question-text">(voc + -ary) All the words used in a language: ___________________</div>
+                    <input type="text" class="text-input" id="q13" placeholder="Your answer">
+                </div>
+
+                <div class="question">
+                    <div class="question-number">14.</div>
+                    <div class="question-text">(voc + -ation) A person's profession or calling: ___________________</div>
+                    <input type="text" class="text-input" id="q14" placeholder="Your answer">
+                </div>
+
+                <div class="question">
+                    <div class="question-number">15.</div>
+                    <div class="question-text">(ad- + voc + -acy) Public support for a cause: ___________________</div>
+                    <input type="text" class="text-input" id="q15" placeholder="Your answer">
+                </div>
+
+                <div class="question">
+                    <div class="question-number">16.</div>
+                    <div class="question-text">(re- + voc) To officially cancel or take back: ___________________</div>
+                    <input type="text" class="text-input" id="q16" placeholder="Your answer">
+                </div>
+
+                <div class="question">
+                    <div class="question-number">17.</div>
+                    <div class="question-text">(pro- + voc + -ative) Tending to cause strong reactions or anger: ___________________</div>
+                    <input type="text" class="text-input" id="q17" placeholder="Your answer">
+                </div>
+            </div>
+
+            <!-- PART 3 -->
+            <div class="section">
+                <div class="section-title">PART 3: DIALOGUE & TEXT COMPREHENSION (13 points)</div>
+
+                <div class="dialogue-box">
+                    <div style="margin-bottom: 15px; font-weight: bold; color: #e74c3c;">Read the dialogue, then answer the questions below:</div>
+
+                    <div class="dialogue-line">
+                        <span class="dialogue-speaker">Marcus:</span> "Welcome to our vocational school booth! Are you interested in a specific career?"
+                    </div>
+
+                    <div class="dialogue-line">
+                        <span class="dialogue-speaker">Maria:</span> "I've always been passionate about helping others. I feel like it's my _________________ in life."
+                    </div>
+
+                    <div class="dialogue-line">
+                        <span class="dialogue-speaker">Marcus:</span> "That's wonderful! Many of our students discover their true calling here. We _________________ for practical job training rather than just theory."
+                    </div>
+
+                    <div class="dialogue-line">
+                        <span class="dialogue-speaker">Maria:</span> "What kind of programs do you offer?"
+                    </div>
+
+                    <div class="dialogue-line">
+                        <span class="dialogue-speaker">Marcus:</span> "We have programs in nursing, carpentry, plumbing, and electrical work. Many employers appreciate our graduates' _________________ because they can communicate clearly and work well with others."
+                    </div>
+
+                    <div class="dialogue-line">
+                        <span class="dialogue-speaker">Maria:</span> "That sounds great. By the way, your advertisement really _________________ emotions in me. It showed real people helping their communities."
+                    </div>
+
+                    <div class="dialogue-line">
+                        <span class="dialogue-speaker">Marcus:</span> "Thank you! We hope to _________________ change in the education system by showing that there are many paths to success. Not everyone needs a traditional four-year degree."
+                    </div>
+
+                    <div class="dialogue-line">
+                        <span class="dialogue-speaker">Maria:</span> "I completely _________________ that approach. Too many people _________________ traditional college as the only option. Your school helps show there are alternatives."
+                    </div>
+
+                    <div class="dialogue-line">
+                        <span class="dialogue-speaker">Marcus:</span> "Exactly! Some families even _________________ their assumptions about what 'success' means. I'm glad our message _________________ those old beliefs and opens new possibilities."
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 25px; padding: 15px; background: #f0f0f0; border-radius: 8px; font-weight: bold; color: #e74c3c;">
+                    Fill in the blanks (8 points):
+                </div>
+
+                <div class="question">
+                    <div class="question-number">18.</div>
+                    <div class="question-text">First blank (use vocation):</div>
+                    <input type="text" class="text-input" id="q18" placeholder="Your answer">
+                </div>
+
+                <div class="question">
+                    <div class="question-number">19.</div>
+                    <div class="question-text">Second blank (use advocate):</div>
+                    <input type="text" class="text-input" id="q19" placeholder="Your answer">
+                </div>
+
+                <div class="question">
+                    <div class="question-number">20.</div>
+                    <div class="question-text">Third blank (use vocal):</div>
+                    <input type="text" class="text-input" id="q20" placeholder="Your answer">
+                </div>
+
+                <div class="question">
+                    <div class="question-number">21.</div>
+                    <div class="question-text">Fourth blank (use evoke):</div>
+                    <input type="text" class="text-input" id="q21" placeholder="Your answer">
+                </div>
+
+                <div class="question">
+                    <div class="question-number">22.</div>
+                    <div class="question-text">Fifth blank (use invoke):</div>
+                    <input type="text" class="text-input" id="q22" placeholder="Your answer">
+                </div>
+
+                <div class="question">
+                    <div class="question-number">23.</div>
+                    <div class="question-text">Sixth blank (use advocate):</div>
+                    <input type="text" class="text-input" id="q23" placeholder="Your answer">
+                </div>
+
+                <div class="question">
+                    <div class="question-number">24.</div>
+                    <div class="question-text">Seventh blank (use revoke):</div>
+                    <input type="text" class="text-input" id="q24" placeholder="Your answer">
+                </div>
+
+                <div class="question">
+                    <div class="question-number">25.</div>
+                    <div class="question-text">Eighth blank (use evoke):</div>
+                    <input type="text" class="text-input" id="q25" placeholder="Your answer">
+                </div>
+
+                <div style="margin-bottom: 25px; padding: 15px; background: #f0f0f0; border-radius: 8px; font-weight: bold; color: #e74c3c;">
+                    Comprehension Questions (5 points):
+                </div>
+
+                <div class="question">
+                    <div class="question-number">26.</div>
+                    <div class="question-text">What is Maria's primary career interest, based on the dialogue?</div>
+                    <textarea class="text-input" id="q26" placeholder="Your answer"></textarea>
+                </div>
+
+                <div class="question">
+                    <div class="question-number">27.</div>
+                    <div class="question-text">Why does Marcus believe the vocational school's approach is valuable?</div>
+                    <textarea class="text-input" id="q27" placeholder="Your answer"></textarea>
+                </div>
+
+                <div class="question">
+                    <div class="question-number">28.</div>
+                    <div class="question-text">How does the advertisement affect Maria, according to the dialogue?</div>
+                    <textarea class="text-input" id="q28" placeholder="Your answer"></textarea>
+                </div>
+
+                <div class="question">
+                    <div class="question-number">29.</div>
+                    <div class="question-text">What misconception does Marcus want to change about education and success?</div>
+                    <textarea class="text-input" id="q29" placeholder="Your answer"></textarea>
+                </div>
+
+                <div class="question">
+                    <div class="question-number">30.</div>
+                    <div class="question-text">What does Marcus suggest some families need to do regarding their beliefs about success?</div>
+                    <textarea class="text-input" id="q30" placeholder="Your answer"></textarea>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button type="button" class="btn-submit" onclick="submitQuiz()">Submit Quiz</button>
+                <button type="reset" class="btn-reset">Reset</button>
+            </div>
+        </form>
+
+        <div id="resultsDiv" class="results">
+            <div class="score-box">
+                <h2>Quiz Results</h2>
+                <p>Score: <span id="finalScore">0</span> / 30 points</p>
+                <p>Percentage: <span id="finalPercentage">0</span>%</p>
+            </div>
+            <div class="answer-key" id="answerKeyDiv"></div>
+        </div>
+    </div>
+
+    <script>
+        const correctAnswers = {
+            q1: "vocal",
+            q2: "vocabulary",
+            q3: "vocation",
+            q4: "vocational",
+            q5: "advocate",
+            q6: "advocacy",
+            q7: "evoke",
+            q8: "invoke",
+            q9: "revoke",
+            q10: "provocative",
+            q11: "provocation",
+            q12: "provoke",
+            q13: "vocabulary",
+            q14: "vocation",
+            q15: "advocacy",
+            q16: "revoke",
+            q17: "provocative",
+            q18: "vocation",
+            q19: "advocate",
+            q20: "vocal",
+            q21: "evoke",
+            q22: "invoke",
+            q23: "advocate",
+            q24: "revoke",
+            q25: "evoke",
+            q26: "Maria is passionate about helping others and feels it is her calling or vocation in life.",
+            q27: "Marcus believes the vocational school approach is valuable because it provides practical job training and shows there are many paths to success beyond traditional college degrees.",
+            q28: "The advertisement evokes emotions in Maria; it moved her by showing real people helping their communities.",
+            q29: "Marcus wants to change the misconception that a traditional four-year college degree is the only path to success. He wants to show that vocational training is a valid alternative.",
+            q30: "Marcus suggests some families need to revoke or change their old assumptions about what 'success' means, moving away from traditional beliefs about education."
+        };
+
+        function normalizeAnswer(answer) {
+            return answer.trim().toLowerCase();
+        }
+
+        function checkAnswer(userAnswer, correctAnswer) {
+            const normalized = normalizeAnswer(userAnswer);
+            const correctNormalized = normalizeAnswer(correctAnswer);
+            return normalized === correctNormalized;
+        }
+
+        function submitQuiz() {
+            let score = 0;
+            const answerKeyDiv = document.getElementById("answerKeyDiv");
+            answerKeyDiv.innerHTML = "<h3 style='color: #e74c3c; margin-bottom: 20px;'>Answer Review</h3>";
+
+            // Check all answers
+            for (let i = 1; i <= 30; i++) {
+                const questionId = "q" + i;
+                const element = document.getElementById(questionId);
+                const userAnswer = element ? element.value : "";
+                const correctAnswer = correctAnswers[questionId];
+
+                if (checkAnswer(userAnswer, correctAnswer)) {
+                    score++;
+                }
+
+                // Build answer key HTML
+                let answerHtml = `<div class="answer-item ${checkAnswer(userAnswer, correctAnswer) ? 'correct' : 'incorrect'}">
+                    <span class="question-num">Question ${i}:</span>`;
+
+                if (userAnswer || i <= 25) {
+                    answerHtml += `<div class="user-answer">Your answer: <strong>${userAnswer || '(blank)'}</strong></div>`;
+                }
+
+                answerHtml += `<div class="correct-answer">Correct answer: <strong>${correctAnswer}</strong></div>
+                    </div>`;
+
+                answerKeyDiv.innerHTML += answerHtml;
+            }
+
+            // Calculate percentage
+            const percentage = Math.round((score / 30) * 100);
+
+            // Display results
+            document.getElementById("finalScore").textContent = score;
+            document.getElementById("finalPercentage").textContent = percentage;
+            document.getElementById("resultsDiv").classList.add("show");
+
+            // Scroll to results
+            document.getElementById("resultsDiv").scrollIntoView({ behavior: "smooth" });
+        }
+    </script>
+</body>
+</html>

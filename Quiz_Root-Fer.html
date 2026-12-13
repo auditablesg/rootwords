@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 7C: Root 'fer' - Complete Quiz</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1abc9c 0%, #16a085 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            color: #1abc9c;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .header-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .header-info label {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header-info label span {
+            font-weight: bold;
+            color: #1abc9c;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        .header-info input {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .word-bank {
+            background: #f0f7ff;
+            border: 2px solid #1abc9c;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .word-bank strong {
+            color: #1abc9c;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .word-bank p {
+            color: #333;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            background: linear-gradient(135deg, #1abc9c 0%, #16a085 100%);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .question {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #f9f9f9;
+            border-left: 4px solid #1abc9c;
+            border-radius: 8px;
+        }
+
+        .question-text {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .option:hover {
+            background: #f0f0f0;
+            border-color: #1abc9c;
+        }
+
+        .option input[type="radio"] {
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+        .option label {
+            margin: 0;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .text-input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 14px;
+            resize: vertical;
+            min-height: 60px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #1abc9c 0%, #16a085 100%);
+            color: white;
+            flex: 1;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(26, 188, 156, 0.4);
+        }
+
+        .btn-reset {
+            background: #e0e0e0;
+            color: #333;
+        }
+
+        .btn-reset:hover {
+            background: #d0d0d0;
+        }
+
+        .results {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f0f7ff;
+            border: 2px solid #1abc9c;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .results h2 {
+            color: #1abc9c;
+            margin-bottom: 15px;
+        }
+
+        .score {
+            font-size: 24px;
+            font-weight: bold;
+            color: #16a085;
+            margin-bottom: 15px;
+        }
+
+        .answer-key {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+        }
+
+        .answer-key h3 {
+            color: #1abc9c;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .answer-key p {
+            color: #666;
+            margin-bottom: 10px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .passage {
+            background: #f0f7ff;
+            border-left: 4px solid #1abc9c;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-style: italic;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+
+            .header-info {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 22px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📝 Lesson 7C: Root 'fer' - Quiz</h1>
+        <p class="subtitle">Latin: bear, carry, bring</p>
+
+        <div class="header-info">
+            <label>
+                <span>Name:</span>
+                <input type="text" id="studentName" placeholder="Enter your name">
+            </label>
+            <label>
+                <span>Date:</span>
+                <input type="date" id="studentDate">
+            </label>
+        </div>
+
+        <form id="quizForm">
+            <!-- SECTION A: Fill in the Blank -->
+            <div class="section">
+                <div class="section-title">Section A: Fill in the Blank (11 points)</div>
+
+                <div class="word-bank">
+                    <strong>Word Bank:</strong>
+                    <p>confer, differ, infer, offer, refer, prefer, transfer, transferable, reference, preference, inference</p>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">1. The two scientists will _________________ about their research findings before submitting the paper.</div>
+                    <input type="text" id="q1" class="text-input" placeholder="Your answer">
+                </div>
+
+                <div class="question">
+                    <div class="question-text">2. My brother and I _________________ on what movie we should watch tonight.</div>
+                    <input type="text" id="q2" class="text-input" placeholder="Your answer">
+                </div>
+
+                <div class="question">
+                    <div class="question-text">3. Based on the evidence at the crime scene, the detective could _________________ that the thief had been in the building for over two hours.</div>
+                    <input type="text" id="q3" class="text-input" placeholder="Your answer">
+                </div>
+
+                <div class="question">
+                    <div class="question-text">4. Some students _________________ online learning, while others prefer traditional classroom settings.</div>
+                    <input type="text" id="q4" class="text-input" placeholder="Your answer">
+                </div>
+
+                <div class="question">
+                    <div class="question-text">5. I will _________________ my skills from my current job to help me excel in my new position.</div>
+                    <input type="text" id="q5" class="text-input" placeholder="Your answer">
+                </div>
+
+                <div class="question">
+                    <div class="question-text">6. The teacher asked us to _________________ to Chapter 5 of the textbook for more information about the topic.</div>
+                    <input type="text" id="q6" class="text-input" placeholder="Your answer">
+                </div>
+
+                <div class="question">
+                    <div class="question-text">7. When writing an academic paper, you must include a _________________ section that lists all the sources you used.</div>
+                    <input type="text" id="q7" class="text-input" placeholder="Your answer">
+                </div>
+
+                <div class="question">
+                    <div class="question-text">8. The principal made an _________________ to the students to participate in the school's volunteer program.</div>
+                    <input type="text" id="q8" class="text-input" placeholder="Your answer">
+                </div>
+
+                <div class="question">
+                    <div class="question-text">9. Each student has a different _________________ for how they want to spend their lunch period.</div>
+                    <input type="text" id="q9" class="text-input" placeholder="Your answer">
+                </div>
+
+                <div class="question">
+                    <div class="question-text">10. My _________________ was correct—the surprise party was held after all.</div>
+                    <input type="text" id="q10" class="text-input" placeholder="Your answer">
+                </div>
+
+                <div class="question">
+                    <div class="question-text">11. Many job skills are _________________ to different industries, making them valuable for career advancement.</div>
+                    <input type="text" id="q11" class="text-input" placeholder="Your answer">
+                </div>
+            </div>
+
+            <!-- SECTION B: Prefix & Suffix -->
+            <div class="section">
+                <div class="section-title">Section B: Prefix & Suffix Transformations (5 points)</div>
+
+                <div class="question">
+                    <div class="question-text">12. ( con- + fer ) To discuss together: ___________________</div>
+                    <input type="text" id="q12" class="text-input" placeholder="Your answer">
+                </div>
+
+                <div class="question">
+                    <div class="question-text">13. ( in- + fer ) To deduce or conclude: ___________________</div>
+                    <input type="text" id="q13" class="text-input" placeholder="Your answer">
+                </div>
+
+                <div class="question">
+                    <div class="question-text">14. ( trans- + fer ) To move from one place to another: ___________________</div>
+                    <input type="text" id="q14" class="text-input" placeholder="Your answer">
+                </div>
+
+                <div class="question">
+                    <div class="question-text">15. ( pre- + fer + -ence ) A greater liking for one alternative: ___________________</div>
+                    <input type="text" id="q15" class="text-input" placeholder="Your answer">
+                </div>
+
+                <div class="question">
+                    <div class="question-text">16. ( trans- + fer + -able ) Able to be transferred: ___________________</div>
+                    <input type="text" id="q16" class="text-input" placeholder="Your answer">
+                </div>
+            </div>
+
+            <!-- SECTION C: Dialogue & Comprehension -->
+            <div class="section">
+                <div class="section-title">Section C: Dialogue & Text Comprehension (14 points)</div>
+
+                <div class="passage">
+                    <strong>Passage:</strong><br><br>
+                    It was time for the school's debate competition. Sarah and Marcus had been selected to represent their class. Before the competition, they had to _________________ (17) with the debate coach to discuss their strategy. The coach said, "Your approaches _________________ (18) from last year's team. The judges will _________________ (19) the winner based on the strength of your arguments. I want to _________________ (20) you the opportunity to practice one more time." Marcus said, "I _________________ (21) to focus on the economic arguments." Sarah replied, "That's not my _________________ (22). I want to emphasize the social issues. Some of these debating skills are _________________ (23) to other competitions, so practicing now will help us in future contests."
+                </div>
+
+                <h3 style="color: #1abc9c; margin-bottom: 15px; margin-top: 20px;">Dialogue Completion (6 points)</h3>
+
+                <div class="question">
+                    <div class="question-text">17. _________________ (con-, dif-, in-)</div>
+                    <input type="text" id="q17" class="text-input" placeholder="Your answer">
+                </div>
+
+                <div class="question">
+                    <div class="question-text">18. _________________ (con-, dif-, in-)</div>
+                    <input type="text" id="q18" class="text-input" placeholder="Your answer">
+                </div>
+
+                <div class="question">
+                    <div class="question-text">19. _________________ (con-, dif-, in-)</div>
+                    <input type="text" id="q19" class="text-input" placeholder="Your answer">
+                </div>
+
+                <div class="question">
+                    <div class="question-text">20. _________________ (of-, ref-, con-)</div>
+                    <input type="text" id="q20" class="text-input" placeholder="Your answer">
+                </div>
+
+                <div class="question">
+                    <div class="question-text">21. _________________ (pref-, tran-, ref-)</div>
+                    <input type="text" id="q21" class="text-input" placeholder="Your answer">
+                </div>
+
+                <div class="question">
+                    <div class="question-text">22. _________________ (pref-, tran-, ref-)</div>
+                    <input type="text" id="q22" class="text-input" placeholder="Your answer">
+                </div>
+
+                <div class="question">
+                    <div class="question-text">23. _________________ (trans-, tran-, ref-)</div>
+                    <input type="text" id="q23" class="text-input" placeholder="Your answer">
+                </div>
+
+                <h3 style="color: #1abc9c; margin-bottom: 15px; margin-top: 30px;">Comprehension Questions (8 points)</h3>
+
+                <div class="question">
+                    <div class="question-text">24. Why did Sarah and Marcus need to meet with the coach before the competition?</div>
+                    <textarea id="q24" class="text-input" placeholder="Your answer"></textarea>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">25. What is the main difference between Sarah's and Marcus's debate preferences?</div>
+                    <textarea id="q25" class="text-input" placeholder="Your answer"></textarea>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">26. According to the passage, what does the coach believe about debate skills?</div>
+                    <textarea id="q26" class="text-input" placeholder="Your answer"></textarea>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">27. How would you infer the coach feels about their preparation for the competition?</div>
+                    <textarea id="q27" class="text-input" placeholder="Your answer"></textarea>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button type="button" class="btn-submit" onclick="submitQuiz()">Submit Quiz</button>
+                <button type="reset" class="btn-reset">Reset Form</button>
+            </div>
+        </form>
+
+        <div id="resultsContainer"></div>
+    </div>
+
+    <script>
+        // Set today's date as default
+        document.getElementById('studentDate').valueAsDate = new Date();
+
+        const correctAnswers = {
+            q1: 'confer',
+            q2: 'differ',
+            q3: 'infer',
+            q4: 'prefer',
+            q5: 'transfer',
+            q6: 'refer',
+            q7: 'reference',
+            q8: 'offer',
+            q9: 'preference',
+            q10: 'inference',
+            q11: 'transferable',
+            q12: 'confer',
+            q13: 'infer',
+            q14: 'transfer',
+            q15: 'preference',
+            q16: 'transferable',
+            q17: 'confer',
+            q18: 'differ',
+            q19: 'infer',
+            q20: 'offer',
+            q21: 'prefer',
+            q22: 'preference',
+            q23: 'transferable'
+        };
+
+        function submitQuiz() {
+            let score = 0;
+            let totalPoints = 0;
+
+            // Check answers (q1-q23)
+            for (let i = 1; i <= 23; i++) {
+                const questionId = 'q' + i;
+                const userAnswer = document.getElementById(questionId).value.toLowerCase().trim();
+
+                if (correctAnswers[questionId]) {
+                    totalPoints += 1;
+                    if (userAnswer === correctAnswers[questionId].toLowerCase()) {
+                        score += 1;
+                    }
+                }
+            }
+
+            // Award partial credit for comprehension questions (q24-q27)
+            const comprehensionPoints = 2; // 2 points per question
+            for (let i = 24; i <= 27; i++) {
+                const questionId = 'q' + i;
+                const userAnswer = document.getElementById(questionId).value.trim();
+                totalPoints += comprehensionPoints;
+                if (userAnswer.length > 20) {
+                    score += comprehensionPoints;
+                }
+            }
+
+            const percentage = ((score / 30) * 100).toFixed(1);
+
+            const resultsHtml = `
+                <div class="results">
+                    <h2>Quiz Results</h2>
+                    <p><strong>Student:</strong> ${document.getElementById('studentName').value || 'Not entered'}</p>
+                    <p><strong>Date:</strong> ${document.getElementById('studentDate').value}</p>
+                    <div class="score">Score: ${score} / 30 (${percentage}%)</div>
+                    <p>${percentage >= 80 ? 'Excellent work!' : percentage >= 70 ? 'Good job!' : 'Keep practicing!'}</p>
+                </div>
+
+                <div class="answer-key">
+                    <h3>Answer Key</h3>
+                    <p><strong>Section A (1-11):</strong> confer, differ, infer, prefer, transfer, refer, reference, offer, preference, inference, transferable</p>
+                    <p><strong>Section B (12-16):</strong> confer, infer, transfer, preference, transferable</p>
+                    <p><strong>Section C Dialogue (17-23):</strong> confer, differ, infer, offer, prefer, preference, transferable</p>
+                    <p><strong>Comprehension:</strong> Review your answers and compare them to the provided answer key in the markdown file.</p>
+                </div>
+            `;
+
+            document.getElementById('resultsContainer').innerHTML = resultsHtml;
+            document.getElementById('resultsContainer').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
+

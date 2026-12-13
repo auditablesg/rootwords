@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 7C: Root 'fer' - Flashcards</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1abc9c 0%, #16a085 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            background-color: white;
+            color: #1abc9c;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        button:hover {
+            background-color: #f0f0f0;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .card {
+            perspective: 1000px;
+            margin-bottom: 20px;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 350px;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+
+        .card.flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-front {
+            background: linear-gradient(135deg, #1abc9c 0%, #16a085 100%);
+            color: white;
+        }
+
+        .card-back {
+            background: white;
+            color: #333;
+            transform: rotateY(180deg);
+            overflow-y: auto;
+        }
+
+        .card-front h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .card-front .hint {
+            font-size: 12px;
+            opacity: 0.8;
+            margin-top: 20px;
+        }
+
+        .card-back .word {
+            font-size: 24px;
+            font-weight: bold;
+            color: #1abc9c;
+            margin-bottom: 15px;
+        }
+
+        .card-back .definition {
+            font-size: 16px;
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+
+        .card-back .root {
+            font-size: 13px;
+            background: #f0f0f0;
+            padding: 8px 12px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            color: #666;
+        }
+
+        .card-back .chinese {
+            font-size: 13px;
+            color: #16a085;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .card-back .example {
+            font-size: 12px;
+            color: #666;
+            font-style: italic;
+            line-height: 1.5;
+            margin-top: 10px;
+        }
+
+        .progress {
+            text-align: center;
+            color: white;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .nav-button {
+            flex: 1;
+            padding: 12px 20px;
+            background-color: white;
+            color: #1abc9c;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .nav-button:hover {
+            background-color: #f0f0f0;
+        }
+
+        .nav-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .root-summary {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 30px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .root-summary h3 {
+            color: #1abc9c;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .root-summary p {
+            color: #666;
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        .root-summary strong {
+            color: #333;
+        }
+
+        @media (max-width: 600px) {
+            .card-front h2 {
+                font-size: 28px;
+            }
+
+            .card-back {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .controls {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📚 Lesson 7C: Root 'fer'</h1>
+        <p class="subtitle">Latin: bear, carry, bring</p>
+
+        <div class="controls">
+            <button onclick="shuffleCards()">🔀 Shuffle</button>
+            <button onclick="resetProgress()">🔄 Reset</button>
+            <button onclick="toggleAnswersOnly()">👁️ Answers Only</button>
+        </div>
+
+        <div class="progress">
+            <span id="cardCount">Card 1</span> of <span id="totalCards">11</span>
+        </div>
+
+        <div id="cardContainer">
+            <!-- Cards will be inserted here -->
+        </div>
+
+        <div class="navigation">
+            <button class="nav-button" id="prevBtn" onclick="previousCard()">← Previous</button>
+            <button class="nav-button" id="nextBtn" onclick="nextCard()">Next →</button>
+        </div>
+
+        <div class="root-summary">
+            <h3>🔑 Root Summary</h3>
+            <p><strong>Latin Root:</strong> fer = bear, carry, bring</p>
+            <p><strong>Key Prefixes:</strong> con-, dif-, in-, of-, re-, pre-, trans-</p>
+            <p><strong>Key Suffixes:</strong> -ence, -able</p>
+            <p><strong>Memory Tip:</strong> Think of "fer" as carrying or bringing something - from offering to carry something to someone, to making inferences by carrying thoughts forward, to transferring from one place to another.</p>
+        </div>
+    </div>
+
+    <script>
+        const flashcards = [
+            {
+                word: "CONFER",
+                definition: "To discuss something together before making a decision; to grant a title",
+                root: "con- (together) + fer (carry, bring)",
+                chinese: "商议/授予 (shāngyì/shòuyǔ)",
+                example: "The judges stepped aside for five minutes to confer before announcing the competition winner."
+            },
+            {
+                word: "DIFFER",
+                definition: "To be unlike or distinct in nature, form, or opinion",
+                root: "dif- (apart) + fer (carry)",
+                chinese: "不同/相异 (bútongyàng/xiāngyì)",
+                example: "The two students differed in their opinions about the best way to solve the math problem."
+            },
+            {
+                word: "INFER",
+                definition: "To deduce or conclude information from evidence and reasoning",
+                root: "in- (in) + fer (carry)",
+                chinese: "推断/推理 (tuīduàn/tuīlǐ)",
+                example: "From the clues in the mystery novel, readers can infer who the thief is before the ending is revealed."
+            },
+            {
+                word: "INFERENCE",
+                definition: "A conclusion reached on the basis of evidence and reasoning",
+                root: "in- (in) + fer (carry) + -ence (state of)",
+                chinese: "推论/推理 (tuīlùn/tuīlǐ)",
+                example: "Based on the dark clouds and cool wind, my inference was that it would rain soon."
+            },
+            {
+                word: "OFFER",
+                definition: "To present something for someone to accept or reject; a proposal",
+                root: "of- (toward) + fer (carry)",
+                chinese: "提供/提议 (tígōng/tíyì)",
+                example: "The company decided to offer new employees a competitive salary package."
+            },
+            {
+                word: "REFER",
+                definition: "To mention or direct attention to; to consult a source of information",
+                root: "re- (back) + fer (carry)",
+                chinese: "提及/参考 (tíjí/cānkǎo)",
+                example: "The teacher asked students to refer to the textbook when answering questions about historical dates."
+            },
+            {
+                word: "REFERENCE",
+                definition: "The act of mentioning or consulting a source; a book or source cited",
+                root: "re- (back) + fer (carry) + -ence (state of)",
+                chinese: "参考/引用 (cānkǎo/yǐnyòng)",
+                example: "Always include a reference list at the end of your research paper to show your sources."
+            },
+            {
+                word: "PREFER",
+                definition: "To like one thing or person better than another",
+                root: "pre- (before/ahead) + fer (carry)",
+                chinese: "更喜欢/倾向于 (gèng xǐhuān/qīngxiàng yú)",
+                example: "Most students prefer digital textbooks to heavy printed books because they are easier to carry."
+            },
+            {
+                word: "PREFERENCE",
+                definition: "A greater liking for one alternative over another",
+                root: "pre- (before/ahead) + fer (carry) + -ence (state of)",
+                chinese: "偏好/偏爱 (piānhào/piān'ài)",
+                example: "Each customer has different food preferences, so restaurants offer a variety of menu options."
+            },
+            {
+                word: "TRANSFER",
+                definition: "To move or carry from one place, school, or position to another",
+                root: "trans- (across) + fer (carry)",
+                chinese: "转移/调任 (zhuǎnyì/tiàorèn)",
+                example: "The student had to transfer to a new school after moving to a different city with her family."
+            },
+            {
+                word: "TRANSFERABLE",
+                definition: "Able to be moved or applied from one place, role, or situation to another",
+                root: "trans- (across) + fer (carry) + -able (able to)",
+                chinese: "可转移的/可转让的 (kě zhuǎnyì de/kě zhuǎnràng de)",
+                example: "The company offers transferable skills training so employees can move between different departments more easily."
+            }
+        ];
+
+        let currentIndex = 0;
+        let shuffled = false;
+        let answersOnly = false;
+
+        function renderCard() {
+            const container = document.getElementById('cardContainer');
+            container.innerHTML = '';
+
+            const card = flashcards[currentIndex];
+            const cardDiv = document.createElement('div');
+            cardDiv.className = 'card';
+
+            cardDiv.innerHTML = `
+                <div class="card-inner" onclick="toggleFlip(this)">
+                    <div class="card-front">
+                        <h2>${card.word}</h2>
+                        <p class="hint">Click to reveal</p>
+                    </div>
+                    <div class="card-back">
+                        <div class="word">${card.word}</div>
+                        <div class="definition">${card.definition}</div>
+                        <div class="root">📌 ${card.root}</div>
+                        <div class="chinese">中文: ${card.chinese}</div>
+                        <div class="example">💡 ${card.example}</div>
+                    </div>
+                </div>
+            `;
+
+            container.appendChild(cardDiv);
+            updateProgress();
+            updateNavButtons();
+        }
+
+        function toggleFlip(element) {
+            if (!answersOnly) {
+                element.parentElement.classList.toggle('flipped');
+            }
+        }
+
+        function nextCard() {
+            if (currentIndex < flashcards.length - 1) {
+                currentIndex++;
+                renderCard();
+            }
+        }
+
+        function previousCard() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderCard();
+            }
+        }
+
+        function updateProgress() {
+            document.getElementById('cardCount').textContent = currentIndex + 1;
+        }
+
+        function updateNavButtons() {
+            document.getElementById('prevBtn').disabled = currentIndex === 0;
+            document.getElementById('nextBtn').disabled = currentIndex === flashcards.length - 1;
+        }
+
+        function shuffleCards() {
+            if (!shuffled) {
+                for (let i = flashcards.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [flashcards[i], flashcards[j]] = [flashcards[j], flashcards[i]];
+                }
+                shuffled = true;
+                currentIndex = 0;
+                renderCard();
+            } else {
+                location.reload();
+            }
+        }
+
+        function resetProgress() {
+            location.reload();
+        }
+
+        function toggleAnswersOnly() {
+            answersOnly = !answersOnly;
+            const cardInner = document.querySelector('.card-inner');
+            if (answersOnly) {
+                cardInner.classList.add('flipped');
+            } else {
+                cardInner.classList.remove('flipped');
+            }
+        }
+
+        // Initial render
+        document.getElementById('totalCards').textContent = flashcards.length;
+        renderCard();
+    </script>
+</body>
+</html>
+
